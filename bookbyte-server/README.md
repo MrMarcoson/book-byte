@@ -7,5 +7,6 @@
 
 ## Endpoints
 
+    /h2-console - database (login: sa, password: )
     /swagger-ui/index.html - swagger documentation
     /v3/api-docs - api documentation
