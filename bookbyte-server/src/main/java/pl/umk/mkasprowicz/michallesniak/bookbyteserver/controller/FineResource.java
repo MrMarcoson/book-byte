@@ -23,22 +23,6 @@ public class FineResource {
         this.fineService = fineService;
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<String> handleException(MethodArgumentNotValidException ex) {
-        BindingResult result = ex.getBindingResult();
-        String errorMsg = "";
-
-        if(result.hasErrors()) {
-            for (FieldError error : result.getFieldErrors()) {
-                String fieldName = error.getField();
-                String errorMessage = error.getDefaultMessage();
-
-                errorMsg += "Field: " + fieldName + ", Error: " + errorMessage + "\n";
-            }
-        }
-        return new ResponseEntity<>(errorMsg, ex.getHeaders(), HttpStatus.BAD_REQUEST);
-    }
-
     @GetMapping
     public ResponseEntity<List<Fine>> getAllFines() {
         return ResponseEntity.ok(fineService.findAll());
