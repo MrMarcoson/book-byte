@@ -23,7 +23,7 @@ public class TagService {
     }
 
     public List<Tag> findAll() {
-        final List<Tag> tags = tagRepository.findAll(Sort.by("id"));
+        final List<Tag> tags = tagRepository.findAll(Sort.by("name"));
         return tags.stream()
                 .toList();
     }
@@ -42,11 +42,9 @@ public class TagService {
                 .orElseThrow(NotFoundException::new);
         tagRepository.save(tag);
     }
-
     public void delete(final Long id) {
         final Tag tag = tagRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
-        // remove many-to-many relations at owning side
         bookRepository.findAllByTags(tag)
                 .forEach(book -> book.getTags().remove(tag));
         tagRepository.delete(tag);

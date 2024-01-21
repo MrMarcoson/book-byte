@@ -38,8 +38,8 @@ public class ReservationService {
     }
 
     public Long create(final Reservation reservation) {
-        copyRepository.findById(reservation.getCopy().getId()).ifPresent(reservation::setCopy);
-        userRepository.findById(reservation.getUser().getId()).ifPresent(reservation::setUser);
+        //copyRepository.findById(reservation.getCopy().getId()).ifPresent(reservation::setCopy);
+        //userRepository.findById(reservation.getUser().getId()).ifPresent(reservation::setUser);
         return reservationRepository.save(reservation).getId();
     }
 

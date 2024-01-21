@@ -28,5 +28,4 @@ public class User {
     @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<Fine> userFines;
-
 }

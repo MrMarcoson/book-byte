@@ -27,7 +27,7 @@ public class Book {
     @OneToMany(mappedBy = "book")
     private List<Copy> bookCopies;
 
-    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "book_tag",
             joinColumns = @JoinColumn(name = "book_id"),
