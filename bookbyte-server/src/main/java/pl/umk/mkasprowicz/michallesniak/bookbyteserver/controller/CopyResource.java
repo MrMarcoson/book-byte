@@ -37,6 +37,11 @@ public class CopyResource {
         return ResponseEntity.ok(copyService.get(id));
     }
 
+    @GetMapping("/book/{id}")
+    public ResponseEntity<List<Copy>> getCopiesByBook(@PathVariable(name = "id") final Long id) {
+        return ResponseEntity.ok(copyService.getByBook(id));
+    }
+
     @PostMapping
     public ResponseEntity<Long> createCopy(@RequestBody @Valid final Copy copy) {
         final Long createdId = copyService.create(copy);

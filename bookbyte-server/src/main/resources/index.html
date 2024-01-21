@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple GET Request</title>
+</head>
+<body>
+
+<!-- Your HTML content goes here -->
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Specify the URL you want to make a GET request to
+        const apiUrl = 'http://localhost:8080/api/v1/books';
+
+        // Use the fetch function to make the GET request
+        fetch(apiUrl)
+          .then(response => {
+            // Check if the response status is OK (200-299)
+            if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            // Parse the response as JSON and return it
+            return response.json();
+          })
+          .then(data => {
+            // Handle the data retrieved from the server
+            console.log('Data:', data);
+          })
+          .catch(error => {
+            // Handle any errors that occurred during the fetch
+            console.error('Fetch error:', error);
+          });
+    });
+</script>
+
+</body>
+</html>

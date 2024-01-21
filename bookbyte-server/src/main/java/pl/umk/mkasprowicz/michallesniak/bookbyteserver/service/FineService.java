@@ -32,7 +32,7 @@ public class FineService {
     }
 
     public Long create(final Fine fine) {
-        final Fine fine1 = new Fine();
+        userRepository.findById(fine.getUser().getId()).ifPresent(fine::setUser);
         return fineRepository.save(fine).getId();
     }
 

@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -26,13 +27,15 @@ public class Copy {
     @Column
     private Boolean canBeLoaned;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "book_id")
     private Book book;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "copy")
     private List<Loan> copyLoans;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "copy")
     private List<Reservation> copyReservations;
 

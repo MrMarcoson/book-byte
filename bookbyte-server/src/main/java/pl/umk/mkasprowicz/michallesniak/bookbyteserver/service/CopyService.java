@@ -5,7 +5,11 @@ import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Copy;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.BookRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.CopyRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.util.NotFoundException;
+
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +26,7 @@ public class CopyService {
     }
 
     public List<Copy> findAll() {
-        return copyRepository.findAll(Sort.by("id"));
+        return copyRepository.findAll();
     }
 
     public Copy get(final Long id) {
@@ -30,7 +34,13 @@ public class CopyService {
                 .orElseThrow(NotFoundException::new);
     }
 
+    public List<Copy> getByBook(final Long bookId) {
+        Book book = bookRepository.findById(bookId).orElseThrow(NotFoundException::new);
+        return copyRepository.findAllByBook(book);
+    }
+
     public Long create(final Copy copy) {
+        bookRepository.findById(copy.getBook().getId()).ifPresent(copy::setBook);
         return copyRepository.save(copy).getId();
     }
 

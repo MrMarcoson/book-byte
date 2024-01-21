@@ -41,17 +41,9 @@ public class UserResource {
     }
 
     @PostMapping
-    public ResponseEntity<String> createUser(@RequestBody @Valid final User user,
-            final BindingResult bindingResult) throws MethodArgumentNotValidException {
-        if (!bindingResult.hasFieldErrors("role") && user.getRole() == null) {
-            bindingResult.rejectValue("role", "NotNull");
-        }
-        if (bindingResult.hasErrors()) {
-            throw new MethodArgumentNotValidException(new MethodParameter(
-                    this.getClass().getDeclaredMethods()[0], -1), bindingResult);
-        }
-        final String createdRole = userService.create(user);
-        return new ResponseEntity<>(createdRole, HttpStatus.CREATED);
+    public ResponseEntity<Long> createUser(@RequestBody @Valid final User user) {
+        final Long createdId = userService.create(user);
+        return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")

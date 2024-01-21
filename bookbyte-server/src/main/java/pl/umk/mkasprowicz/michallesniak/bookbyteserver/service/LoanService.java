@@ -38,6 +38,8 @@ public class LoanService {
     }
 
     public Long create(final Loan loan) {
+        copyRepository.findById(loan.getCopy().getId()).ifPresent(loan::setCopy);
+        userRepository.findById(loan.getUser().getId()).ifPresent(loan::setUser);
         return loanRepository.save(loan).getId();
     }
 
