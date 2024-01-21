@@ -33,25 +33,25 @@ public class LoanResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LoanDTO> getLoan(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<LoanDTO> getLoan(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(loanService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Integer> createLoan(@RequestBody @Valid final LoanDTO loanDTO) {
-        final Integer createdId = loanService.create(loanDTO);
+    public ResponseEntity<Long> createLoan(@RequestBody @Valid final LoanDTO loanDTO) {
+        final Long createdId = loanService.create(loanDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateLoan(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<Long> updateLoan(@PathVariable(name = "id") final Long id,
             @RequestBody @Valid final LoanDTO loanDTO) {
         loanService.update(id, loanDTO);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteLoan(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<Void> deleteLoan(@PathVariable(name = "id") final Long id) {
         loanService.delete(id);
         return ResponseEntity.noContent().build();
     }

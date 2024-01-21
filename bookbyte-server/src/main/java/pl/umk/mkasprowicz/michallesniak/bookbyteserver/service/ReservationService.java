@@ -34,26 +34,26 @@ public class ReservationService {
                 .toList();
     }
 
-    public ReservationDTO get(final Integer id) {
+    public ReservationDTO get(final Long id) {
         return reservationRepository.findById(id)
                 .map(reservation -> mapToDTO(reservation, new ReservationDTO()))
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final ReservationDTO reservationDTO) {
+    public Long create(final ReservationDTO reservationDTO) {
         final Reservation reservation = new Reservation();
         mapToEntity(reservationDTO, reservation);
         return reservationRepository.save(reservation).getId();
     }
 
-    public void update(final Integer id, final ReservationDTO reservationDTO) {
+    public void update(final Long id, final ReservationDTO reservationDTO) {
         final Reservation reservation = reservationRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(reservationDTO, reservation);
         reservationRepository.save(reservation);
     }
 
-    public void delete(final Integer id) {
+    public void delete(final Long id) {
         reservationRepository.deleteById(id);
     }
 
@@ -62,7 +62,7 @@ public class ReservationService {
         reservationDTO.setId(reservation.getId());
         reservationDTO.setCreatedAt(reservation.getCreatedAt());
         reservationDTO.setStatus(reservation.getStatus());
-        reservationDTO.setUser(reservation.getUser() == null ? null : reservation.getUser().getRole());
+        reservationDTO.setUser(reservation.getUser() == null ? null : reservation.getUser().getId());
         reservationDTO.setCopy(reservation.getCopy() == null ? null : reservation.getCopy().getId());
         return reservationDTO;
     }

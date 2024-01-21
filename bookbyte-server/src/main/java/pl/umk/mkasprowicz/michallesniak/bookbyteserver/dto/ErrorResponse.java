@@ -1,8 +1,10 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto;
 
+import lombok.Data;
+
 import java.util.List;
 
-
+@Data
 public class ErrorResponse {
 
     private Integer httpStatus;

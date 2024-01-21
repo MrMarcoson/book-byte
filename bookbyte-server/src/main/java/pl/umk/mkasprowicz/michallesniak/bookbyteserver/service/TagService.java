@@ -30,26 +30,26 @@ public class TagService {
                 .toList();
     }
 
-    public TagDTO get(final Integer id) {
+    public TagDTO get(final Long id) {
         return tagRepository.findById(id)
                 .map(tag -> mapToDTO(tag, new TagDTO()))
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final TagDTO tagDTO) {
+    public Long create(final TagDTO tagDTO) {
         final Tag tag = new Tag();
         mapToEntity(tagDTO, tag);
         return tagRepository.save(tag).getId();
     }
 
-    public void update(final Integer id, final TagDTO tagDTO) {
+    public void update(final Long id, final TagDTO tagDTO) {
         final Tag tag = tagRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(tagDTO, tag);
         tagRepository.save(tag);
     }
 
-    public void delete(final Integer id) {
+    public void delete(final Long id) {
         final Tag tag = tagRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         // remove many-to-many relations at owning side

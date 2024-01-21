@@ -21,7 +21,7 @@ public class Copy {
     @Id
     @Column(nullable = false, updatable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column
     private Boolean canBeLoaned;
@@ -35,45 +35,5 @@ public class Copy {
 
     @OneToMany(mappedBy = "copy")
     private Set<Reservation> copyReservations;
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(final Integer id) {
-        this.id = id;
-    }
-
-    public Boolean getCanBeLoaned() {
-        return canBeLoaned;
-    }
-
-    public void setCanBeLoaned(final Boolean canBeLoaned) {
-        this.canBeLoaned = canBeLoaned;
-    }
-
-    public Book getBook() {
-        return book;
-    }
-
-    public void setBook(final Book book) {
-        this.book = book;
-    }
-
-    public Set<Loan> getCopyLoans() {
-        return copyLoans;
-    }
-
-    public void setCopyLoans(final Set<Loan> copyLoans) {
-        this.copyLoans = copyLoans;
-    }
-
-    public Set<Reservation> getCopyReservations() {
-        return copyReservations;
-    }
-
-    public void setCopyReservations(final Set<Reservation> copyReservations) {
-        this.copyReservations = copyReservations;
-    }
 
 }

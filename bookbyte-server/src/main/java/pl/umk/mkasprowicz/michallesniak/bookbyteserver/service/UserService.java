@@ -29,8 +29,8 @@ public class UserService {
                 .toList();
     }
 
-    public UserDTO get(final String role) {
-        return userRepository.findById(role)
+    public UserDTO get(final Long id) {
+        return userRepository.findById(id)
                 .map(user -> mapToDTO(user, new UserDTO()))
                 .orElseThrow(NotFoundException::new);
     }
@@ -42,27 +42,30 @@ public class UserService {
         return userRepository.save(user).getRole();
     }
 
-    public void update(final String role, final UserDTO userDTO) {
-        final User user = userRepository.findById(role)
+    public void update(final Long id, final UserDTO userDTO) {
+        final User user = userRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(userDTO, user);
         userRepository.save(user);
     }
 
-    public void delete(final String role) {
-        userRepository.deleteById(role);
+    public void delete(final Long id) {
+        userRepository.deleteById(id);
     }
 
     private UserDTO mapToDTO(final User user, final UserDTO userDTO) {
         userDTO.setRole(user.getRole());
-        userDTO.setId(user.getId() == null ? null : user.getId().getId());
+        userDTO.setId(user.getId() == null ? null : user.getId());
         return userDTO;
     }
 
     private User mapToEntity(final UserDTO userDTO, final User user) {
-        final Fine id = userDTO.getId() == null ? null : fineRepository.findById(userDTO.getId())
+        /*
+        final Fine id = userDTO.getFine() == null ? null : fineRepository.findById(userDTO.getId())
                 .orElseThrow(() -> new NotFoundException("id not found"));
-        user.setId(id);
+        user.setUserFines(id);
+        user.set
+         */
         return user;
     }
 

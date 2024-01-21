@@ -33,25 +33,25 @@ public class FineResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FineDTO> getFine(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<FineDTO> getFine(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(fineService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Integer> createFine(@RequestBody @Valid final FineDTO fineDTO) {
-        final Integer createdId = fineService.create(fineDTO);
+    public ResponseEntity<Long> createFine(@RequestBody @Valid final FineDTO fineDTO) {
+        final Long createdId = fineService.create(fineDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateFine(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<Long> updateFine(@PathVariable(name = "id") final Long id,
             @RequestBody @Valid final FineDTO fineDTO) {
         fineService.update(id, fineDTO);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteFine(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<Void> deleteFine(@PathVariable(name = "id") final Long id) {
         fineService.delete(id);
         return ResponseEntity.noContent().build();
     }

@@ -33,25 +33,25 @@ public class CopyResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CopyDTO> getCopy(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<CopyDTO> getCopy(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(copyService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Integer> createCopy(@RequestBody @Valid final CopyDTO copyDTO) {
-        final Integer createdId = copyService.create(copyDTO);
+    public ResponseEntity<Long> createCopy(@RequestBody @Valid final CopyDTO copyDTO) {
+        final Long createdId = copyService.create(copyDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateCopy(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<Long> updateCopy(@PathVariable(name = "id") final Long id,
             @RequestBody @Valid final CopyDTO copyDTO) {
         copyService.update(id, copyDTO);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCopy(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<Void> deleteCopy(@PathVariable(name = "id") final Long id) {
         copyService.delete(id);
         return ResponseEntity.noContent().build();
     }

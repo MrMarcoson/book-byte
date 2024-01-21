@@ -33,25 +33,25 @@ public class TagResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TagDTO> getTag(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<TagDTO> getTag(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(tagService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Integer> createTag(@RequestBody @Valid final TagDTO tagDTO) {
-        final Integer createdId = tagService.create(tagDTO);
+    public ResponseEntity<Long> createTag(@RequestBody @Valid final TagDTO tagDTO) {
+        final Long createdId = tagService.create(tagDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateTag(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<Long> updateTag(@PathVariable(name = "id") final Long id,
             @RequestBody @Valid final TagDTO tagDTO) {
         tagService.update(id, tagDTO);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTag(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<Void> deleteTag(@PathVariable(name = "id") final Long id) {
         tagService.delete(id);
         return ResponseEntity.noContent().build();
     }

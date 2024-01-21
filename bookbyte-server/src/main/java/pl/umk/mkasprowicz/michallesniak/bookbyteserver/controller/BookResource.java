@@ -33,25 +33,25 @@ public class BookResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<BookDTO> getBook(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<BookDTO> getBook(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(bookService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Integer> createBook(@RequestBody @Valid final BookDTO bookDTO) {
-        final Integer createdId = bookService.create(bookDTO);
+    public ResponseEntity<Long> createBook(@RequestBody @Valid final BookDTO bookDTO) {
+        final Long createdId = bookService.create(bookDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateBook(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<Long> updateBook(@PathVariable(name = "id") final Long id,
             @RequestBody @Valid final BookDTO bookDTO) {
         bookService.update(id, bookDTO);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteBook(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<Void> deleteBook(@PathVariable(name = "id") final Long id) {
         bookService.delete(id);
         return ResponseEntity.noContent().build();
     }

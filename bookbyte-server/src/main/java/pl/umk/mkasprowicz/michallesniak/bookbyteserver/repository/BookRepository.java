@@ -7,7 +7,7 @@ import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Tag;
 import java.util.List;
 
 
-public interface BookRepository extends JpaRepository<Book, Integer> {
+public interface BookRepository extends JpaRepository<Book, Long> {
     List<Book> findAllByTags(Tag tag);
 
 }

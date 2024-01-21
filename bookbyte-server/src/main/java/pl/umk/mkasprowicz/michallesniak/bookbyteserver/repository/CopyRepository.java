@@ -4,5 +4,5 @@ import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Copy;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 
-public interface CopyRepository extends JpaRepository<Copy, Integer> {
+public interface CopyRepository extends JpaRepository<Copy, Long> {
 }

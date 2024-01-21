@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.service;
 
+import lombok.extern.log4j.Log4j2;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Book;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Tag;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.BookDTO;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Transactional
+@Log4j2
 public class BookService {
 
     private final BookRepository bookRepository;
@@ -33,26 +35,28 @@ public class BookService {
                 .toList();
     }
 
-    public BookDTO get(final Integer id) {
+    public BookDTO get(final Long id) {
         return bookRepository.findById(id)
                 .map(book -> mapToDTO(book, new BookDTO()))
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final BookDTO bookDTO) {
+    public Long create(final BookDTO bookDTO) {
         final Book book = new Book();
+        log.info(bookDTO);
         mapToEntity(bookDTO, book);
+        log.info(book);
         return bookRepository.save(book).getId();
     }
 
-    public void update(final Integer id, final BookDTO bookDTO) {
+    public void update(final Long id, final BookDTO bookDTO) {
         final Book book = bookRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(bookDTO, book);
         bookRepository.save(book);
     }
 
-    public void delete(final Integer id) {
+    public void delete(final Long id) {
         bookRepository.deleteById(id);
     }
 
@@ -60,7 +64,7 @@ public class BookService {
         bookDTO.setId(book.getId());
         bookDTO.setTitle(book.getTitle());
         bookDTO.setAuthor(book.getAuthor());
-        bookDTO.setYear(book.getYear());
+        bookDTO.setYear(book.getPublishedYear());
         bookDTO.setTags(book.getTags().stream()
                 .map(tag -> tag.getId())
                 .toList());
@@ -70,7 +74,7 @@ public class BookService {
     private Book mapToEntity(final BookDTO bookDTO, final Book book) {
         book.setTitle(bookDTO.getTitle());
         book.setAuthor(bookDTO.getAuthor());
-        book.setYear(bookDTO.getYear());
+        book.setPublishedYear(bookDTO.getYear());
         final List<Tag> tags = tagRepository.findAllById(
                 bookDTO.getTags() == null ? Collections.emptyList() : bookDTO.getTags());
         if (tags.size() != (bookDTO.getTags() == null ? 0 : bookDTO.getTags().size())) {

@@ -34,33 +34,33 @@ public class LoanService {
                 .toList();
     }
 
-    public LoanDTO get(final Integer id) {
+    public LoanDTO get(final Long id) {
         return loanRepository.findById(id)
                 .map(loan -> mapToDTO(loan, new LoanDTO()))
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final LoanDTO loanDTO) {
+    public Long create(final LoanDTO loanDTO) {
         final Loan loan = new Loan();
         mapToEntity(loanDTO, loan);
         return loanRepository.save(loan).getId();
     }
 
-    public void update(final Integer id, final LoanDTO loanDTO) {
+    public void update(final Long id, final LoanDTO loanDTO) {
         final Loan loan = loanRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(loanDTO, loan);
         loanRepository.save(loan);
     }
 
-    public void delete(final Integer id) {
+    public void delete(final Long id) {
         loanRepository.deleteById(id);
     }
 
     private LoanDTO mapToDTO(final Loan loan, final LoanDTO loanDTO) {
         loanDTO.setId(loan.getId());
         loanDTO.setReturnDate(loan.getReturnDate());
-        loanDTO.setUser(loan.getUser() == null ? null : loan.getUser().getRole());
+        loanDTO.setUser(loan.getUser() == null ? null : loan.getUser().getId());
         loanDTO.setCopy(loan.getCopy() == null ? null : loan.getCopy().getId());
         return loanDTO;
     }

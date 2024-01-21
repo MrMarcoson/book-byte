@@ -35,9 +35,9 @@ public class UserResource {
         return ResponseEntity.ok(userService.findAll());
     }
 
-    @GetMapping("/{role}")
-    public ResponseEntity<UserDTO> getUser(@PathVariable(name = "role") final String role) {
-        return ResponseEntity.ok(userService.get(role));
+    @GetMapping("/{id}")
+    public ResponseEntity<UserDTO> getUser(@PathVariable(name = "id") final Long id) {
+        return ResponseEntity.ok(userService.get(id));
     }
 
     @PostMapping
@@ -54,16 +54,16 @@ public class UserResource {
         return new ResponseEntity<>(createdRole, HttpStatus.CREATED);
     }
 
-    @PutMapping("/{role}")
-    public ResponseEntity<String> updateUser(@PathVariable(name = "role") final String role,
-            @RequestBody @Valid final UserDTO userDTO) {
-        userService.update(role, userDTO);
-        return ResponseEntity.ok(role);
+    @PutMapping("/{id}")
+    public ResponseEntity<Long> updateUser(@PathVariable(name = "id") final Long id,
+                                           @RequestBody @Valid final UserDTO userDTO) {
+        userService.update(id, userDTO);
+        return ResponseEntity.ok(id);
     }
 
-    @DeleteMapping("/{role}")
-    public ResponseEntity<Void> deleteUser(@PathVariable(name = "role") final String role) {
-        userService.delete(role);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable(name = "role") final Long id) {
+        userService.delete(id);
         return ResponseEntity.noContent().build();
     }
 

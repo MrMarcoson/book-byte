@@ -34,26 +34,26 @@ public class ReservationResource {
 
     @GetMapping("/{id}")
     public ResponseEntity<ReservationDTO> getReservation(
-            @PathVariable(name = "id") final Integer id) {
+            @PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(reservationService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Integer> createReservation(
+    public ResponseEntity<Long> createReservation(
             @RequestBody @Valid final ReservationDTO reservationDTO) {
-        final Integer createdId = reservationService.create(reservationDTO);
+        final Long createdId = reservationService.create(reservationDTO);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateReservation(@PathVariable(name = "id") final Integer id,
+    public ResponseEntity<Long> updateReservation(@PathVariable(name = "id") final Long id,
             @RequestBody @Valid final ReservationDTO reservationDTO) {
         reservationService.update(id, reservationDTO);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteReservation(@PathVariable(name = "id") final Integer id) {
+    public ResponseEntity<Void> deleteReservation(@PathVariable(name = "id") final Long id) {
         reservationService.delete(id);
         return ResponseEntity.noContent().build();
     }

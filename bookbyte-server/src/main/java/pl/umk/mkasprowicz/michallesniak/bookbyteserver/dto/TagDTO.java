@@ -1,29 +1,14 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto;
 
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 
+@Data
 public class TagDTO {
 
-    private Integer id;
+    private Long id;
 
-    @Size(max = 255)
     private String name;
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(final Integer id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(final String name) {
-        this.name = name;
-    }
 
 }

@@ -29,26 +29,26 @@ public class CopyService {
                 .toList();
     }
 
-    public CopyDTO get(final Integer id) {
+    public CopyDTO get(final Long id) {
         return copyRepository.findById(id)
                 .map(copy -> mapToDTO(copy, new CopyDTO()))
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Integer create(final CopyDTO copyDTO) {
+    public Long create(final CopyDTO copyDTO) {
         final Copy copy = new Copy();
         mapToEntity(copyDTO, copy);
         return copyRepository.save(copy).getId();
     }
 
-    public void update(final Integer id, final CopyDTO copyDTO) {
+    public void update(final Long id, final CopyDTO copyDTO) {
         final Copy copy = copyRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         mapToEntity(copyDTO, copy);
         copyRepository.save(copy);
     }
 
-    public void delete(final Integer id) {
+    public void delete(final Long id) {
         copyRepository.deleteById(id);
     }
 
