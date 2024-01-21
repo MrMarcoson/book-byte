@@ -1,6 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.CopyDTO;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Copy;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.CopyService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,25 +28,25 @@ public class CopyResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<CopyDTO>> getAllCopies() {
+    public ResponseEntity<List<Copy>> getAllCopies() {
         return ResponseEntity.ok(copyService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CopyDTO> getCopy(@PathVariable(name = "id") final Long id) {
+    public ResponseEntity<Copy> getCopy(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(copyService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Long> createCopy(@RequestBody @Valid final CopyDTO copyDTO) {
-        final Long createdId = copyService.create(copyDTO);
+    public ResponseEntity<Long> createCopy(@RequestBody @Valid final Copy copy) {
+        final Long createdId = copyService.create(copy);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Long> updateCopy(@PathVariable(name = "id") final Long id,
-            @RequestBody @Valid final CopyDTO copyDTO) {
-        copyService.update(id, copyDTO);
+            @RequestBody @Valid final Copy copy) {
+        copyService.update(id, copy);
         return ResponseEntity.ok(id);
     }
 

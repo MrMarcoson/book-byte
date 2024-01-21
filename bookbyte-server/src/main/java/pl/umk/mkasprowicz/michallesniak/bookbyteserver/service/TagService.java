@@ -1,7 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.service;
 
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Tag;
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.TagDTO;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.BookRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.TagRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.util.NotFoundException;
@@ -23,29 +22,24 @@ public class TagService {
         this.bookRepository = bookRepository;
     }
 
-    public List<TagDTO> findAll() {
+    public List<Tag> findAll() {
         final List<Tag> tags = tagRepository.findAll(Sort.by("id"));
         return tags.stream()
-                .map(tag -> mapToDTO(tag, new TagDTO()))
                 .toList();
     }
 
-    public TagDTO get(final Long id) {
+    public Tag get(final Long id) {
         return tagRepository.findById(id)
-                .map(tag -> mapToDTO(tag, new TagDTO()))
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Long create(final TagDTO tagDTO) {
-        final Tag tag = new Tag();
-        mapToEntity(tagDTO, tag);
+    public Long create(final Tag tag) {
         return tagRepository.save(tag).getId();
     }
 
-    public void update(final Long id, final TagDTO tagDTO) {
-        final Tag tag = tagRepository.findById(id)
+    public void update(final Long id, final Tag tag) {
+        final Tag tag1 = tagRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
-        mapToEntity(tagDTO, tag);
         tagRepository.save(tag);
     }
 
@@ -56,17 +50,6 @@ public class TagService {
         bookRepository.findAllByTags(tag)
                 .forEach(book -> book.getTags().remove(tag));
         tagRepository.delete(tag);
-    }
-
-    private TagDTO mapToDTO(final Tag tag, final TagDTO tagDTO) {
-        tagDTO.setId(tag.getId());
-        tagDTO.setName(tag.getName());
-        return tagDTO;
-    }
-
-    private Tag mapToEntity(final TagDTO tagDTO, final Tag tag) {
-        tag.setName(tagDTO.getName());
-        return tag;
     }
 
 }

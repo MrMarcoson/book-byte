@@ -1,6 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.TagDTO;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Tag;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.TagService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,25 +28,25 @@ public class TagResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<TagDTO>> getAllTags() {
+    public ResponseEntity<List<Tag>> getAllTags() {
         return ResponseEntity.ok(tagService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TagDTO> getTag(@PathVariable(name = "id") final Long id) {
+    public ResponseEntity<Tag> getTag(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(tagService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Long> createTag(@RequestBody @Valid final TagDTO tagDTO) {
-        final Long createdId = tagService.create(tagDTO);
+    public ResponseEntity<Long> createTag(@RequestBody @Valid final Tag tag) {
+        final Long createdId = tagService.create(tag);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Long> updateTag(@PathVariable(name = "id") final Long id,
-            @RequestBody @Valid final TagDTO tagDTO) {
-        tagService.update(id, tagDTO);
+            @RequestBody @Valid final Tag tag) {
+        tagService.update(id, tag);
         return ResponseEntity.ok(id);
     }
 

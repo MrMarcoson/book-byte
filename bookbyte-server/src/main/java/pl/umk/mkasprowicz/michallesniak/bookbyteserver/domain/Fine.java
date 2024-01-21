@@ -3,7 +3,7 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.Set;
+import java.util.List;
 
 
 @Entity

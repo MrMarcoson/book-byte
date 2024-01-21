@@ -1,6 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.ReservationDTO;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Reservation;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.ReservationService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,27 +28,27 @@ public class ReservationResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<ReservationDTO>> getAllReservations() {
+    public ResponseEntity<List<Reservation>> getAllReservations() {
         return ResponseEntity.ok(reservationService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ReservationDTO> getReservation(
+    public ResponseEntity<Reservation> getReservation(
             @PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(reservationService.get(id));
     }
 
     @PostMapping
     public ResponseEntity<Long> createReservation(
-            @RequestBody @Valid final ReservationDTO reservationDTO) {
-        final Long createdId = reservationService.create(reservationDTO);
+            @RequestBody @Valid final Reservation reservation) {
+        final Long createdId = reservationService.create(reservation);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Long> updateReservation(@PathVariable(name = "id") final Long id,
-            @RequestBody @Valid final ReservationDTO reservationDTO) {
-        reservationService.update(id, reservationDTO);
+            @RequestBody @Valid final Reservation reservation) {
+        reservationService.update(id, reservation);
         return ResponseEntity.ok(id);
     }
 

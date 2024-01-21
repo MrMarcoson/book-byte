@@ -11,7 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Data;
 
-import java.util.Set;
+import java.util.List;
 
 
 @Entity
@@ -31,9 +31,9 @@ public class Copy {
     private Book book;
 
     @OneToMany(mappedBy = "copy")
-    private Set<Loan> copyLoans;
+    private List<Loan> copyLoans;
 
     @OneToMany(mappedBy = "copy")
-    private Set<Reservation> copyReservations;
+    private List<Reservation> copyReservations;
 
 }

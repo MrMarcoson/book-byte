@@ -1,6 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.LoanDTO;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Loan;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.LoanService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,25 +28,25 @@ public class LoanResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<LoanDTO>> getAllLoans() {
+    public ResponseEntity<List<Loan>> getAllLoans() {
         return ResponseEntity.ok(loanService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LoanDTO> getLoan(@PathVariable(name = "id") final Long id) {
+    public ResponseEntity<Loan> getLoan(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(loanService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Long> createLoan(@RequestBody @Valid final LoanDTO loanDTO) {
-        final Long createdId = loanService.create(loanDTO);
+    public ResponseEntity<Long> createLoan(@RequestBody @Valid final Loan loan) {
+        final Long createdId = loanService.create(loan);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Long> updateLoan(@PathVariable(name = "id") final Long id,
-            @RequestBody @Valid final LoanDTO loanDTO) {
-        loanService.update(id, loanDTO);
+            @RequestBody @Valid final Loan loan) {
+        loanService.update(id, loan);
         return ResponseEntity.ok(id);
     }
 

@@ -1,6 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.BookDTO;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Book;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.BookService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,25 +28,25 @@ public class BookResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<BookDTO>> getAllBooks() {
+    public ResponseEntity<List<Book>> getAllBooks() {
         return ResponseEntity.ok(bookService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<BookDTO> getBook(@PathVariable(name = "id") final Long id) {
+    public ResponseEntity<Book> getBook(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(bookService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Long> createBook(@RequestBody @Valid final BookDTO bookDTO) {
-        final Long createdId = bookService.create(bookDTO);
+    public ResponseEntity<Long> createBook(@RequestBody @Valid final Book book) {
+        final Long createdId = bookService.create(book);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Long> updateBook(@PathVariable(name = "id") final Long id,
-            @RequestBody @Valid final BookDTO bookDTO) {
-        bookService.update(id, bookDTO);
+            @RequestBody @Valid final Book book) {
+        bookService.update(id, book);
         return ResponseEntity.ok(id);
     }
 

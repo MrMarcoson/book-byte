@@ -3,7 +3,6 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.service;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Copy;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Reservation;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.User;
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.ReservationDTO;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.CopyRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.ReservationRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.UserRepository;
@@ -27,57 +26,29 @@ public class ReservationService {
         this.copyRepository = copyRepository;
     }
 
-    public List<ReservationDTO> findAll() {
+    public List<Reservation> findAll() {
         final List<Reservation> reservations = reservationRepository.findAll(Sort.by("id"));
         return reservations.stream()
-                .map(reservation -> mapToDTO(reservation, new ReservationDTO()))
                 .toList();
     }
 
-    public ReservationDTO get(final Long id) {
+    public Reservation get(final Long id) {
         return reservationRepository.findById(id)
-                .map(reservation -> mapToDTO(reservation, new ReservationDTO()))
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Long create(final ReservationDTO reservationDTO) {
-        final Reservation reservation = new Reservation();
-        mapToEntity(reservationDTO, reservation);
+    public Long create(final Reservation reservation) {
+        final Reservation reservation1 = new Reservation();
         return reservationRepository.save(reservation).getId();
     }
 
-    public void update(final Long id, final ReservationDTO reservationDTO) {
-        final Reservation reservation = reservationRepository.findById(id)
+    public void update(final Long id, final Reservation reservation) {
+        final Reservation reservation1 = reservationRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
-        mapToEntity(reservationDTO, reservation);
         reservationRepository.save(reservation);
     }
 
     public void delete(final Long id) {
         reservationRepository.deleteById(id);
     }
-
-    private ReservationDTO mapToDTO(final Reservation reservation,
-            final ReservationDTO reservationDTO) {
-        reservationDTO.setId(reservation.getId());
-        reservationDTO.setCreatedAt(reservation.getCreatedAt());
-        reservationDTO.setStatus(reservation.getStatus());
-        reservationDTO.setUser(reservation.getUser() == null ? null : reservation.getUser().getId());
-        reservationDTO.setCopy(reservation.getCopy() == null ? null : reservation.getCopy().getId());
-        return reservationDTO;
-    }
-
-    private Reservation mapToEntity(final ReservationDTO reservationDTO,
-            final Reservation reservation) {
-        reservation.setCreatedAt(reservationDTO.getCreatedAt());
-        reservation.setStatus(reservationDTO.getStatus());
-        final User user = reservationDTO.getUser() == null ? null : userRepository.findById(reservationDTO.getUser())
-                .orElseThrow(() -> new NotFoundException("user not found"));
-        reservation.setUser(user);
-        final Copy copy = reservationDTO.getCopy() == null ? null : copyRepository.findById(reservationDTO.getCopy())
-                .orElseThrow(() -> new NotFoundException("copy not found"));
-        reservation.setCopy(copy);
-        return reservation;
-    }
-
 }

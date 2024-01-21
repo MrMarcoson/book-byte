@@ -3,7 +3,7 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.Set;
+import java.util.List;
 
 
 @Entity
@@ -19,12 +19,12 @@ public class User {
     private String role;
 
     @OneToMany(mappedBy = "user")
-    private Set<Loan> userLoans;
+    private List<Loan> userLoans;
 
     @OneToMany(mappedBy = "user")
-    private Set<Reservation> userReservations;
+    private List<Reservation> userReservations;
 
     @OneToMany(mappedBy = "user")
-    private Set<Fine> userFines;
+    private List<Fine> userFines;
 
 }

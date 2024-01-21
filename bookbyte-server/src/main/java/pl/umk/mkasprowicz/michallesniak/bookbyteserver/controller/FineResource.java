@@ -1,6 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
-import pl.umk.mkasprowicz.michallesniak.bookbyteserver.dto.FineDTO;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Fine;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.FineService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -28,25 +28,25 @@ public class FineResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<FineDTO>> getAllFines() {
+    public ResponseEntity<List<Fine>> getAllFines() {
         return ResponseEntity.ok(fineService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FineDTO> getFine(@PathVariable(name = "id") final Long id) {
+    public ResponseEntity<Fine> getFine(@PathVariable(name = "id") final Long id) {
         return ResponseEntity.ok(fineService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Long> createFine(@RequestBody @Valid final FineDTO fineDTO) {
-        final Long createdId = fineService.create(fineDTO);
+    public ResponseEntity<Long> createFine(@RequestBody @Valid final Fine fine) {
+        final Long createdId = fineService.create(fine);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Long> updateFine(@PathVariable(name = "id") final Long id,
-            @RequestBody @Valid final FineDTO fineDTO) {
-        fineService.update(id, fineDTO);
+            @RequestBody @Valid final Fine fine) {
+        fineService.update(id, fine);
         return ResponseEntity.ok(id);
     }
 
