@@ -1,5 +1,10 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Book;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.BookService;
 import jakarta.validation.Valid;
@@ -7,14 +12,6 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 
 @RestController
@@ -25,6 +22,22 @@ public class BookResource {
 
     public BookResource(final BookService bookService) {
         this.bookService = bookService;
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<String> handleException(MethodArgumentNotValidException ex) {
+        BindingResult result = ex.getBindingResult();
+        String errorMsg = "";
+
+        if(result.hasErrors()) {
+            for (FieldError error : result.getFieldErrors()) {
+                String fieldName = error.getField();
+                String errorMessage = error.getDefaultMessage();
+
+                errorMsg += "Field: " + fieldName + ", Error: " + errorMessage + "\n";
+            }
+        }
+        return new ResponseEntity<>(errorMsg, ex.getHeaders(), HttpStatus.BAD_REQUEST);
     }
 
     @GetMapping

@@ -2,6 +2,7 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 import java.util.List;
@@ -15,6 +16,7 @@ public class Tag {
     private Long id;
 
     @Column
+    @NotBlank(message = "{error.not_blank}")
     private String name;
 
     @JsonIgnore
