@@ -1,0 +1,11 @@
+@startuml
+Client -> Keycloak: Login
+Keycloak --> Client: Token
+Client -> Server: RequestResource(Token)
+Server -> Keycloak: ValidateToken
+Keycloak --> Server
+Server -> Server: CheckRoles(Token)
+Server -> Database: GetEntity
+Database --> Server
+Server --> Client: GetResource
+@enduml
