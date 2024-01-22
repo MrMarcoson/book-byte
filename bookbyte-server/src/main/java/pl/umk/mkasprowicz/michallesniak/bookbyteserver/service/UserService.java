@@ -26,22 +26,22 @@ public class UserService {
                 .toList();
     }
 
-    public User get(final Long id) {
+    public User get(final String id) {
         return userRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Long create(final User user) {
+    public String create(final User user) {
         return userRepository.save(user).getId();
     }
 
-    public void update(final Long id, final User user) {
+    public void update(final String id, final User user) {
         final User user1 = userRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
         userRepository.save(user);
     }
 
-    public void delete(final Long id) {
+    public void delete(final String id) {
         userRepository.deleteById(id);
     }
 

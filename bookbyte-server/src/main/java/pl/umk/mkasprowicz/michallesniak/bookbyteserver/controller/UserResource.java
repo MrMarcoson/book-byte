@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -36,32 +37,40 @@ public class UserResource {
     }
 
     @GetMapping("/data")
+    @PreAuthorize("hasRole('admin')")
     public HashMap  getUserData(@AuthenticationPrincipal Jwt principal) {
         return new HashMap(){{
-            put("hello", principal.get);
+            put("1", principal.getClaims());
+            put("2", principal.getHeaders());
+            put("3", principal.getAudience());
+            put("3", principal.getIssuer());
         }};
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUser(@PathVariable(name = "id") final Long id) {
+    @PreAuthorize("hasRole('user')")
+    public ResponseEntity<User> getUser(@PathVariable(name = "id") final String id) {
         return ResponseEntity.ok(userService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Long> createUser(@RequestBody @Valid final User user) {
-        final Long createdId = userService.create(user);
+    public ResponseEntity<String> createUser(@AuthenticationPrincipal Jwt principal) {
+        User user = new User();
+        user.setId(principal.getId());
+        user.setUsername(principal.getClaims().get("preferred_username").toString());
+        String createdId = userService.create(user);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Long> updateUser(@PathVariable(name = "id") final Long id,
+    public ResponseEntity<String> updateUser(@PathVariable(name = "id") final String id,
                                            @RequestBody @Valid final User user) {
         userService.update(id, user);
         return ResponseEntity.ok(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable(name = "role") final Long id) {
+    public ResponseEntity<Void> deleteUser(@PathVariable(name = "role") final String id) {
         userService.delete(id);
         return ResponseEntity.noContent().build();
     }

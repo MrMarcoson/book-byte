@@ -2,6 +2,8 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.List;
@@ -12,16 +14,13 @@ import java.util.List;
 @Table(name="_USER")
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
     @Column(nullable = false)
+    @NotBlank(message = "{error.not_blank}")
     private String username;
 
-    @Column(nullable = false)
-    private String password;
-
-    private String role;
+    private List<String> roles;
 
     @JsonIgnore
     @OneToMany(mappedBy = "user")

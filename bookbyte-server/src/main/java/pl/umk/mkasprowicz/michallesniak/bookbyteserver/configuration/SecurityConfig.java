@@ -2,6 +2,7 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
@@ -12,7 +13,14 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
+
+    private final JwtAuthConverter jwtAuthConverter;
+
+    public SecurityConfig(JwtAuthConverter jwtAuthConverter) {
+        this.jwtAuthConverter = jwtAuthConverter;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -22,8 +30,11 @@ public class SecurityConfig {
                 .requestMatchers(
                         AntPathRequestMatcher.antMatcher("/h2-console/**"),
                         AntPathRequestMatcher.antMatcher("/swagger-ui/**"),
-                        AntPathRequestMatcher.antMatcher("/v3/api-docs/**")
+                        AntPathRequestMatcher.antMatcher("/v3/api-docs/**"),
+                        AntPathRequestMatcher.antMatcher("/api/v1/**")
                 ).permitAll();
+
+        //https://www.baeldung.com/spring-security-method-security - jak blokować endpointy w zależności od roli
 
         httpSecurity
                 .headers(headers -> headers.frameOptions().disable())
@@ -35,7 +46,8 @@ public class SecurityConfig {
 
         httpSecurity
                 .oauth2ResourceServer()
-                .jwt();
+                .jwt()
+                .jwtAuthenticationConverter(jwtAuthConverter);
 
         httpSecurity
                 .sessionManagement()
@@ -49,43 +61,3 @@ public class SecurityConfig {
         return (web) -> web.ignoring().requestMatchers("/v3/api-docs/**");
     }
 }
-/*
-
-public class SecurityConfig {
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests()
-                .requestMatchers("/").permitAll()
-                .anyRequest().authenticated()
-                .oauth2Login();
-        http
-                .csrf()
-                .disable()
-                .authorizeHttpRequests()
-                .anyRequest()
-                .authenticated();
-
-        http
-                .oauth2ResourceServer()
-                .jwt();
-                //.jwtAuthenticationConverter(jwtAuthConverter);
-
-        http
-                .sessionManagement()
-                .sessionCreationPolicy(STATELESS);
-
-
-
-   httpSecurity.authorizeHttpRequests()
-                .requestMatchers("/h2-console", "/swagger-ui/index.html").permitAll()
-                .anyRequest().authenticated()
-                .and()
-                .oauth2Login()
-                .and()
-                .logout()
-                .logoutSuccessUrl("http://localhost:8080/realms/book-byte/protocol/openid-connect/logout?redirect_uri=http://localhost:8081/");
-
-        return http.build();
-    }
-}*/
