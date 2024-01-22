@@ -1,10 +1,16 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.core.user.OAuth2User;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.*;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.User;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.UserService;
 import jakarta.validation.Valid;
+
+import java.util.HashMap;
 import java.util.List;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.HttpStatus;
@@ -27,6 +33,13 @@ public class UserResource {
     @GetMapping
     public ResponseEntity<List<User>> getAllUsers() {
         return ResponseEntity.ok(userService.findAll());
+    }
+
+    @GetMapping("/data")
+    public HashMap  getUserData(@AuthenticationPrincipal Jwt principal) {
+        return new HashMap(){{
+            put("hello", principal.get);
+        }};
     }
 
     @GetMapping("/{id}")

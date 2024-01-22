@@ -1,3 +1,6 @@
+server:
+  port: 8081
+
 spring:
   h2:
     console.enabled: true
@@ -15,5 +18,25 @@ spring:
       charset: UTF-8
       enabled: true
       force: true
-server:
-  port: 8081
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/book-byte
+          jwk-set-uri: http://localhost:8080/realms/book-byte/protocol/openid-connect/certs
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/book-byte
+        registration:
+          keycloak:
+            client-id: bookbyte-server
+            authorization-grant-type: authorization_code
+            scope: openid
+            #redirect-uri: http://localhost:8081/
+jwt:
+  auth:
+    converter:
+      resource-id: bookbyte-server
+      principle-attribute: preferred_username
