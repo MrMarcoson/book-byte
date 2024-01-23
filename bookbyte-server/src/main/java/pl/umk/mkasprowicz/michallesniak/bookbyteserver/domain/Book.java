@@ -2,10 +2,11 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import org.springframework.beans.factory.annotation.Value;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -17,11 +18,11 @@ public class Book {
     private Long id;
 
     @Column
-    @NotBlank(message = "{error.not_blank}")
+    @NotNull(message = "{error.not_null}")
     private String title;
 
     @Column
-    @NotBlank(message = "{error.not_blank}")
+    @NotNull(message = "{error.not_null}")
     private String author;
 
     @Column
@@ -29,7 +30,7 @@ public class Book {
 
     @JsonIgnore
     @OneToMany(mappedBy = "book")
-    private List<Copy> bookCopies;
+    private List<Copy> bookCopies = new ArrayList<>();
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
@@ -37,6 +38,6 @@ public class Book {
             joinColumns = @JoinColumn(name = "book_id"),
             inverseJoinColumns = @JoinColumn(name = "tag_id")
     )
-    private List<Tag> tags;
+    private List<Tag> tags = new ArrayList<>();
 
 }

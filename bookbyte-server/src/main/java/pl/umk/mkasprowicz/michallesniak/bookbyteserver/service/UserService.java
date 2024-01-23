@@ -21,7 +21,7 @@ public class UserService {
     }
 
     public List<User> findAll() {
-        final List<User> users = userRepository.findAll(Sort.by("role"));
+        final List<User> users = userRepository.findAll(Sort.by("username"));
         return users.stream()
                 .toList();
     }

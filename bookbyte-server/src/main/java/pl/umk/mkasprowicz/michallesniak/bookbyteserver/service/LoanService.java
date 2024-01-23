@@ -19,11 +19,14 @@ public class LoanService {
     private final UserRepository userRepository;
     private final CopyRepository copyRepository;
 
+    private final CopyService copyService;
+
     public LoanService(final LoanRepository loanRepository, final UserRepository userRepository,
-            final CopyRepository copyRepository) {
+                       final CopyRepository copyRepository, final CopyService copyService) {
         this.loanRepository = loanRepository;
         this.userRepository = userRepository;
         this.copyRepository = copyRepository;
+        this.copyService = copyService;
     }
 
     public List<Loan> findAll() {
@@ -38,8 +41,7 @@ public class LoanService {
     }
 
     public Long create(final Loan loan) {
-        //copyRepository.findById(loan.getCopy().getId()).ifPresent(loan::setCopy);
-        //userRepository.findById(loan.getUser().getId()).ifPresent(loan::setUser);
+        copyService.changeAccessible(loan.getCopy().getId(), false);
         return loanRepository.save(loan).getId();
     }
 
@@ -50,6 +52,8 @@ public class LoanService {
     }
 
     public void delete(final Long id) {
+        Loan loan = get(id);
+        copyService.changeAccessible(loan.getCopy().getId(), true);
         loanRepository.deleteById(id);
     }
 

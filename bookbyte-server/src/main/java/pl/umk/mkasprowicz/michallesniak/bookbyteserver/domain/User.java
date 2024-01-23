@@ -2,7 +2,7 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
@@ -17,7 +17,7 @@ public class User {
     private String id;
 
     @Column(nullable = false)
-    @NotBlank(message = "{error.not_blank}")
+    @NotNull(message = "{error.not_null}")
     private String username;
 
     private List<String> roles;

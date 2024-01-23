@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -17,7 +18,7 @@ public class Copy {
     private Long id;
 
     @Column
-    private Boolean canBeLoaned;
+    private Boolean accessible;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "book_id")
@@ -25,10 +26,10 @@ public class Copy {
 
     @JsonIgnore
     @OneToMany(mappedBy = "copy", cascade = CascadeType.ALL)
-    private List<Loan> copyLoans;
+    private List<Loan> copyLoans = new ArrayList<>();
 
     @JsonIgnore
     @OneToMany(mappedBy = "copy", cascade = CascadeType.ALL)
-    private List<Reservation> copyReservations;
+    private List<Reservation> copyReservations = new ArrayList<>();
 
 }

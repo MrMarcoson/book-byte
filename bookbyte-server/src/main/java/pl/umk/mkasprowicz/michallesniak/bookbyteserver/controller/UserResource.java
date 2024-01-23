@@ -23,6 +23,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 
 @RestController
 @RequestMapping(value = "/api/v1/users", produces = MediaType.APPLICATION_JSON_VALUE)
+@PreAuthorize("hasRole('user')")
 public class UserResource {
 
     private final UserService userService;
@@ -32,6 +33,7 @@ public class UserResource {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('admin')")
     public ResponseEntity<List<User>> getAllUsers() {
         return ResponseEntity.ok(userService.findAll());
     }
@@ -48,7 +50,6 @@ public class UserResource {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasRole('user')")
     public ResponseEntity<User> getUser(@PathVariable(name = "id") final String id) {
         return ResponseEntity.ok(userService.get(id));
     }
@@ -56,7 +57,7 @@ public class UserResource {
     @PostMapping
     public ResponseEntity<String> createUser(@AuthenticationPrincipal Jwt principal) {
         User user = new User();
-        user.setId(principal.getId());
+        user.setId(principal.getClaims().get("sub").toString());
         user.setUsername(principal.getClaims().get("preferred_username").toString());
         String createdId = userService.create(user);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);

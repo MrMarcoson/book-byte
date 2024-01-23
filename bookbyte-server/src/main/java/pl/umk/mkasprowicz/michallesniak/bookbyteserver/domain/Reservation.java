@@ -11,6 +11,7 @@ import jakarta.persistence.ManyToOne;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 
 @Entity
@@ -23,7 +24,7 @@ public class Reservation {
     private Long id;
 
     @Column
-    private LocalDate createdAt;
+    private LocalDateTime createdAt;
 
     @Column
     private String status;

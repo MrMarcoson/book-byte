@@ -38,6 +38,11 @@ public class CopyResource {
         return ResponseEntity.ok(copyService.getByBook(id));
     }
 
+    @GetMapping("/book/{id}/accessible")
+    public ResponseEntity<List<Copy>> getAccessibleCopiesByBook(@PathVariable(name = "id") final Long id) {
+        return ResponseEntity.ok(copyService.getByAccessibleBook(id));
+    }
+
     @PostMapping
     public ResponseEntity<Long> createCopy(@RequestBody @Valid final Copy copy) {
         final Long createdId = copyService.create(copy);

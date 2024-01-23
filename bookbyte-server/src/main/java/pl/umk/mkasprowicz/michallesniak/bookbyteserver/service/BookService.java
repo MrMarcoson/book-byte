@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Transactional
+@Log4j2
 public class BookService {
 
     private final BookRepository bookRepository;
@@ -27,20 +28,19 @@ public class BookService {
     }
 
     public List<Book> findAll() {
-        List<Book> books = bookRepository.findAll();
-        return books;
+        return bookRepository.findAll();
     }
 
     public Book get(final Long id) {
-        Book book = bookRepository.findById(id)
+        return bookRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
-        return book;
     }
 
     public Long create(final Book book) {
         List<Tag> tags = new ArrayList<>();
         book.getTags().forEach(tag -> tagRepository.findById(tag.getId()).ifPresent(tags::add));
         book.setTags(tags);
+        log.info(book);
         return bookRepository.save(book).getId();
     }
 

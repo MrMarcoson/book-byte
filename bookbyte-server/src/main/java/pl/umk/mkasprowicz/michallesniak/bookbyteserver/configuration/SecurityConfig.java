@@ -2,6 +2,7 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -31,11 +32,10 @@ public class SecurityConfig {
                         AntPathRequestMatcher.antMatcher("/h2-console/**"),
                         AntPathRequestMatcher.antMatcher("/swagger-ui/**"),
                         AntPathRequestMatcher.antMatcher("/v3/api-docs/**"),
-                        AntPathRequestMatcher.antMatcher("/api/v1/**")
+                        AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/api/v1/**")
                 ).permitAll();
 
         //https://www.baeldung.com/spring-security-method-security - jak blokować endpointy w zależności od roli
-
         httpSecurity
                 .headers(headers -> headers.frameOptions().disable())
                 .csrf()

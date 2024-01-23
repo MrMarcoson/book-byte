@@ -1,8 +1,7 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
-import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Reservation;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.ReservationService;
@@ -34,10 +33,17 @@ public class ReservationResource {
         return ResponseEntity.ok(reservationService.get(id));
     }
 
+    @GetMapping("/copy/{id}")
+    public ResponseEntity<List<Reservation>> getReservationsByCopy(
+            @PathVariable(name = "id") final Long id) {
+        return ResponseEntity.ok(reservationService.getReservationsByCopy(id));
+    }
+
     @PostMapping
     public ResponseEntity<Long> createReservation(
+            @AuthenticationPrincipal Jwt principal,
             @RequestBody @Valid final Reservation reservation) {
-        final Long createdId = reservationService.create(reservation);
+        final Long createdId = reservationService.create(reservation, principal);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 

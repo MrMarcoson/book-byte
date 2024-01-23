@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.service;
 
+import org.springframework.security.oauth2.jwt.Jwt;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Copy;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Reservation;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.User;
@@ -7,6 +8,8 @@ import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.CopyRepository
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.ReservationRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.UserRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.util.NotFoundException;
+
+import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -27,9 +30,7 @@ public class ReservationService {
     }
 
     public List<Reservation> findAll() {
-        final List<Reservation> reservations = reservationRepository.findAll(Sort.by("id"));
-        return reservations.stream()
-                .toList();
+        return reservationRepository.findAll(Sort.by("id"));
     }
 
     public Reservation get(final Long id) {
@@ -37,9 +38,16 @@ public class ReservationService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Long create(final Reservation reservation) {
-        //copyRepository.findById(reservation.getCopy().getId()).ifPresent(reservation::setCopy);
-        //userRepository.findById(reservation.getUser().getId()).ifPresent(reservation::setUser);
+    public List<Reservation> getReservationsByCopy(final Long id) {
+        Copy copy = copyRepository.findById(id).orElseThrow(NotFoundException::new);
+        return reservationRepository.findByCopy(copy, Sort.by(Sort.Direction.ASC, "createdAt"));
+    }
+
+    public Long create(final Reservation reservation, Jwt principal) {
+        reservation.setCreatedAt(LocalDateTime.now());
+        User user = userRepository.findById(principal.getClaims().get("sub").toString())
+                .orElseThrow(NotFoundException::new);
+        reservation.setUser(user);
         return reservationRepository.save(reservation).getId();
     }
 
