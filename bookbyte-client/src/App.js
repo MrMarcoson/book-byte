@@ -1,21 +1,19 @@
-import './App.css';
-
 import { Routes, Route } from "react-router-dom";
 
 import MainNavbar from './components/MainNavbar';
-import Login from './views/Login';
-import Register from './views/Register';
 import Home from './views/Home';
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import { useKeycloak } from "@react-keycloak/web";
 
 function App() {
+  const { keycloak } = useKeycloak();
   return (
-    <div className = "App">
+    <div>
       <MainNavbar></MainNavbar>
-      <Routes>
-        <Route path = "/" element = { <Login />} />
-        <Route path = "register" element = { <Register />} />
-        <Route path = "home" element = { <Home /> } />
-      </Routes>
+        <Routes>
+          <Route path="/" element={keycloak.authenticated ? <Home /> : <></>}/>
+        </Routes>
     </div>
   );
 }
