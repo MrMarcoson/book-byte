@@ -15,8 +15,8 @@ services:
     ports:
       - 8080:8080
 
-  bookbyte-server:
-    hostname: bookbyte-server
+  server:
+    hostname: server
     build:
       context: ./bookbyte-server
     depends_on:
@@ -24,3 +24,18 @@ services:
     restart: unless-stopped
     ports:
       - 8081:8081
+
+  client:
+    hostname: client
+    build: ./bookbyte-client
+    depends_on:
+      - keycloak
+    restart: unless-stopped
+    volumes:
+      - './:/app'
+      - '/app/node_modules'
+    stdin_open: true
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    ports:
+      - 3000:3000
