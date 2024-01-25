@@ -23,9 +23,14 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080/realms/book-byte
-          jwk-set-uri: http://localhost:8080/realms/book-byte/protocol/openid-connect/certs
+          issuer-uri: http://keycloak:8080/realms/book-byte
+          jwk-set-uri: http://keycloak:8080/realms/book-byte/protocol/openid-connect/certs
 
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
 jwt:
   auth:
     converter:
