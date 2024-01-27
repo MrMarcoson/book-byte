@@ -1,7 +1,12 @@
 import Table from 'react-bootstrap/Table';
 import Container from 'react-bootstrap/Container';
+import Button from 'react-bootstrap/Button';
 
 import React, { useState, useEffect } from 'react';
+
+const BorrowBook = (id) => {
+
+};
 
 const Home = () => {
     const [books, setBooks] = useState([])
@@ -9,7 +14,7 @@ const Home = () => {
     
     useEffect(() => {
       setLoading(true)
-      fetch("https://jsonplaceholder.typicode.com/users")
+      fetch("http://localhost:8081/api/v1/books")
         .then(response => response.json())
         .then(json => setBooks(json))
         .finally(() => {
@@ -18,29 +23,30 @@ const Home = () => {
     }, [])
 
     return (
-        <div className="App">
-          {loading ? (
-            <div>Loading...</div>
-          ) : (
-            <>
-              <h1>Your books</h1>
-              <table border={1}>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
+      <Container>
+        <h1>Lista ksiazek</h1>
+        <Table striped bordered hover>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+            </tr>
+          </thead>
+            {loading ? (
+              <></>
+            ) : (
+              <>
+              {books.map(book => (
+                <tr key={book.id}>
+                  <td>{book.title}</td>
+                  <td>{book.author}</td>
+                  <td><Button onclick={BorrowBook(book.id)}>Borrow</Button></td>
                 </tr>
-                {books.map(user => (
-                  <tr key={user.id}>
-                    <td>{user.name}</td>
-                    <td>{user.email}</td>
-                    <td>{user.phone}</td>
-                  </tr>
-                ))}
-              </table>
-            </>
-          )}
-        </div>
+              ))}
+              </>
+            )}
+        </Table>
+      </Container>
       )
 }
 

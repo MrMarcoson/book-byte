@@ -12,6 +12,9 @@ function MainNavbar() {
           <Navbar.Brand as={Link} to="/">BookByte</Navbar.Brand>
           {!keycloak.authenticated && <NavLink to="/" onClick={keycloak.register}>Register</NavLink>}
           {!keycloak.authenticated && <NavLink to="/" onClick={keycloak.login}>Login</NavLink>}
+          {keycloak.authenticated && <NavLink to="/" onClick={keycloak.logout}>Logout</NavLink>}
+          {keycloak.authenticated && <NavLink to="/borrowed-books">Borrowed books</NavLink>}
+          {keycloak.authenticated && keycloak.hasRealmRole("admin") && <NavLink to="/admin">Admin Panel</NavLink>}
       </Navbar>
     );
 }
