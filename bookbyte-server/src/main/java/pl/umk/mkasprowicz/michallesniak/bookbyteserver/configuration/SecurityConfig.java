@@ -26,6 +26,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
+                .cors().and()
                 .authorizeHttpRequests()
                 .requestMatchers(
                         AntPathRequestMatcher.antMatcher("/h2-console/**"),

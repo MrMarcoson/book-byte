@@ -12,26 +12,24 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // Specify the URL you want to make a GET request to
-        const apiUrl = 'http://localhost:8080/api/v1/books';
+        const apiUrl = 'http://localhost:8081/api/v1/books';
 
         // Use the fetch function to make the GET request
-        fetch(apiUrl)
-          .then(response => {
-            // Check if the response status is OK (200-299)
-            if (!response.ok) {
-              throw new Error(`HTTP error! Status: ${response.status}`);
-            }
-            // Parse the response as JSON and return it
-            return response.json();
-          })
-          .then(data => {
-            // Handle the data retrieved from the server
-            console.log('Data:', data);
-          })
-          .catch(error => {
-            // Handle any errors that occurred during the fetch
-            console.error('Fetch error:', error);
-          });
+fetch('http://localhost:8081/api/v1/books', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJoWFZ0bFlqOTlhTGEwMmF3VjhLdmpRcmx1Y1ZZSVktc0dTeVJmSEF4Sl9RIn0.eyJleHAiOjE3MDYzNjI5MDIsImlhdCI6MTcwNjM2MjYwMiwianRpIjoiMTQyZjI0ZjAtNjFmYi00ZDEwLTk0NDQtMjBjZmIyMTdkNTJiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9ib29rLWJ5dGUiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiMjc2MjlhMDctYjlmMC00MDViLWJjZTUtMTgzZmUyODY2NWU4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYm9va2J5dGUtc2VydmVyIiwic2Vzc2lvbl9zdGF0ZSI6IjI2ZjRjZDgwLWE4ODktNDMyNS1iZDhkLWZmODE2YjZkMTMyYiIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1ib29rLWJ5dGUiLCJvZmZsaW5lX2FjY2VzcyIsImFkbWluIiwidW1hX2F1dGhvcml6YXRpb24iLCJ1c2VyIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYm9va2J5dGUtc2VydmVyIjp7InJvbGVzIjpbImFkbWluIiwidXNlciJdfSwiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJlbWFpbCBwcm9maWxlIiwic2lkIjoiMjZmNGNkODAtYTg4OS00MzI1LWJkOGQtZmY4MTZiNmQxMzJiIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJuYW1lIjoiYWRtaW4gYWRtaW4iLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJhZG1pbiIsImdpdmVuX25hbWUiOiJhZG1pbiIsImZhbWlseV9uYW1lIjoiYWRtaW4iLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSJ9.QNXtS19v_EPTA0JZeyOufZo-SMcQJrDuI2B8DmdrIUVKvagAG3VApjFqnpw804y6DQ1NScNqyql0YkjLZ5OcK4i9MxIepmsE6FT3r8FdbcCUxVmdWBqEZleWuBJXESXylAU2grN84DIvNPTcmjv4J6d4FimPcizfEgDaT1fiVg_hEBX2U8E6AS2JG3882HR7DeKHP1gUQi6VYIdj-L-1nCAJxuD5cJIn_gCAXytNI2KoxOMkM01X6B7G5uLb4X0tx6k_vVpcYAYV86Kzf-kdCefdPk8PDzVhL5saWG8C-OsBUUdrEHggXxlCWNbb0VB5AAKCD0JQgJryUaGPP2ZQNA'},
+  body: JSON.stringify({
+    title: 'string',
+    author: 'string',
+    publishedYear: 0
+  }),
+})
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Error:', error));
+
     });
 </script>
 

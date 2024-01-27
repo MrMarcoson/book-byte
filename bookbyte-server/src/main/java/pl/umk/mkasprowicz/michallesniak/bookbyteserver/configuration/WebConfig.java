@@ -24,7 +24,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/api/v1/**")
                 .allowedOrigins("*")
                 .allowedMethods("*")
-                .allowedHeaders("Origin", "X-Requested-With", "Content-Type", "Accept");
+                .allowedHeaders("Origin", "X-Requested-With", "Content-Type", "Accept", "Authorization");
     }
 
     @Bean
