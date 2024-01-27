@@ -30,8 +30,8 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8080/realms/book-byte
-          jwk-set-uri: http://localhost:8080/realms/book-byte/protocol/openid-connect/certs
+          issuer-uri: http://host.docker.internal:8080/realms/book-byte
+          jwk-set-uri: http://host.docker.internal:8080/realms/book-byte/protocol/openid-connect/certs
 
 logging:
   level:

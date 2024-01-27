@@ -8,9 +8,10 @@ import { BrowserRouter } from 'react-router-dom';
 import { ReactKeycloakProvider } from "@react-keycloak/web";
 import keycloak from "./keycloak";
 
+const options = { checkLoginIframe: false }
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-    <ReactKeycloakProvider authClient={keycloak}>
+    <ReactKeycloakProvider authClient={keycloak} initOptions={options}>
       <BrowserRouter>
         <App />
       </BrowserRouter>
