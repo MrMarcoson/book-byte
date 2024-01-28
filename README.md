@@ -9,6 +9,8 @@
 Book-Byte is fully containerized and is intented to be used by Docker. To start project, type in console:
 > docker-compose up --build
 
+![docker_container](./img/docker_container.png "Docker Container")
+
 ## Application workflow
 ![workflow](./img/workflow.png "Workflow")
 

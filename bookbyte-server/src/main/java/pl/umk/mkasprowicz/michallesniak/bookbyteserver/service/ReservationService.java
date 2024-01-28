@@ -57,7 +57,6 @@ public class ReservationService {
         User user = userRepository.findById(principal.getClaims().get("sub").toString())
                 .orElseThrow(NotFoundException::new);
         reservation.setUser(user);
-        copyService.changeAccessible(reservation.getCopy().getId(), false);
         return reservationRepository.save(reservation).getId();
     }
 
