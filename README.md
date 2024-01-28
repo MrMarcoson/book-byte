@@ -1,18 +1,21 @@
 # book-byte
 
 ## Components
- - bookbyte-server
- - bookbyte-client
- - keycloak
+ - bookbyte-server - SpringBoot Java 17 backend server, used as auth resource server with Keycloak
+ - bookbyte-client - React JavaScript frontend client
+ - keycloak - OAuth2 Security provider, used for authentication and authorisation
 
 ## Starting up project
-Book-Byte is fully contenerised and is intented to be used by Docker. To start project type in console:
+Book-Byte is fully containerized and is intented to be used by Docker. To start project, type in console:
 > docker-compose up --build
 
 ## Application workflow
 ![workflow](./img/workflow.png "Workflow")
 
-## Server utilities
+## Application Resources
+
+### Book-Byte Client
+[http://localhost:3000](http://localhost:3000)
 
 ### H2 Database
 [http://localhost:8081/h2-console](http://localhost:8081/h2-console)
@@ -28,7 +31,7 @@ Book-Byte is fully contenerised and is intented to be used by Docker. To start p
 ### Api documentation
 [http://localhost:8081/v3/api-docs](http://localhost:8081/v3/api-docs)
 
-## Auth
+## Auth workflow
 
 1. [Register](http://localhost:8080/realms/book-byte/protocol/openid-connect/auth?client_id=account-console&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbook-byte%2Faccount%2F%23%2F&state=da1250ff-64c9-4a48-84d4-1415cbd220a6&response_mode=fragment&response_type=code&scope=openid&nonce=f6858b9b-910a-4b2e-b0f2-bf8d40d2cd70&code_challenge=f9HBAI-HEtAKrkUz6x7Al8DgEtR-VTOGbXC8uGsz_iY&code_challenge_method=S256
    ) user to Keycloak. By default new user has role *user*.
