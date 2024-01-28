@@ -17,8 +17,10 @@ Book-Byte is fully contenerised and is intented to be used by Docker. To start p
 ### H2 Database
 [http://localhost:8081/h2-console](http://localhost:8081/h2-console)
     
-    login: sa 
-    password: 
+    username: sa
+    password:
+    url: jdbc:h2:mem:mydb
+    driverClassName: org.h2.Driver
 
 ### Swagger UI documentation
 [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html)
