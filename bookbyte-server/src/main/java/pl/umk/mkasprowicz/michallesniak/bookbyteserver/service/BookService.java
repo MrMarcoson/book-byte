@@ -40,7 +40,6 @@ public class BookService {
         List<Tag> tags = new ArrayList<>();
         book.getTags().forEach(tag -> tagRepository.findById(tag.getId()).ifPresent(tags::add));
         book.setTags(tags);
-        log.info(book);
         return bookRepository.save(book).getId();
     }
 
