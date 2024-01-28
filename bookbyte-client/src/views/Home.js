@@ -44,8 +44,6 @@ const ReserveBook = async (keycloak, bookId) => {
 
   let copyId = await getAccessibleCopyId(bookId);
 
-  console.log(copyId);
-
   fetch("http://localhost:8081/api/v1/loans", {
             method: 'POST',
             headers: {
@@ -62,7 +60,7 @@ const ReserveBook = async (keycloak, bookId) => {
 };
 
 const Home = () => {
-    const { keycloak, initialized } = useKeycloak();
+    const { keycloak } = useKeycloak();
 
     const [books, setBooks] = useState([])
     const [loading, setLoading] = useState(false)

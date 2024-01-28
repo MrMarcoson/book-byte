@@ -11,7 +11,7 @@ const BorrowedBooks = () => {
       setLoading(true)
       fetch("http://localhost:8081/api/v1/books")
         .then(response => response.json())
-        .then(json => setBooks(json))
+        .then(json => setBooks(json.content))
         .finally(() => {
           setLoading(false)
         })
