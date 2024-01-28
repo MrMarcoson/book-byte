@@ -33,6 +33,11 @@ public class ReservationResource {
         return ResponseEntity.ok(reservationService.get(id));
     }
 
+    @GetMapping("/user")
+    public ResponseEntity<List<Reservation>> getUserReservations(@AuthenticationPrincipal Jwt principal) {
+        return ResponseEntity.ok(reservationService.getReservationsByUser(principal));
+    }
+
     @GetMapping("/copy/{id}")
     public ResponseEntity<List<Reservation>> getReservationsByCopy(
             @PathVariable(name = "id") final Long id) {

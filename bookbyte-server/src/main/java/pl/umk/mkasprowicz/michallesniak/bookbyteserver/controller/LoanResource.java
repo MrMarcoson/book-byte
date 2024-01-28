@@ -1,10 +1,13 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Loan;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Reservation;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.service.LoanService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -34,9 +37,20 @@ public class LoanResource {
         return ResponseEntity.ok(loanService.get(id));
     }
 
+    @GetMapping("/user")
+    public ResponseEntity<List<Loan>> getUserLoans(@AuthenticationPrincipal Jwt principal) {
+        return ResponseEntity.ok(loanService.getLoansByUser(principal));
+    }
+
+    @GetMapping("/copy/{id}")
+    public ResponseEntity<List<Loan>> getLoansByCopy(
+            @PathVariable(name = "id") final Long id) {
+        return ResponseEntity.ok(loanService.getLoansByCopy(id));
+    }
+
     @PostMapping
-    public ResponseEntity<Long> createLoan(@RequestBody @Valid final Loan loan) {
-        final Long createdId = loanService.create(loan);
+    public ResponseEntity<Long> createLoan(@RequestBody @Valid final Loan loan, @AuthenticationPrincipal Jwt principal) {
+        final Long createdId = loanService.create(loan, principal);
         return new ResponseEntity<>(createdId, HttpStatus.CREATED);
     }
 

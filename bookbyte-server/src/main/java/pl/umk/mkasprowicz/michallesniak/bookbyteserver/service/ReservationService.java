@@ -21,12 +21,14 @@ public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final UserRepository userRepository;
     private final CopyRepository copyRepository;
+    private final CopyService copyService;
 
     public ReservationService(final ReservationRepository reservationRepository,
-            final UserRepository userRepository, final CopyRepository copyRepository) {
+                              final UserRepository userRepository, final CopyRepository copyRepository, CopyService copyService) {
         this.reservationRepository = reservationRepository;
         this.userRepository = userRepository;
         this.copyRepository = copyRepository;
+        this.copyService = copyService;
     }
 
     public List<Reservation> findAll() {
@@ -39,8 +41,15 @@ public class ReservationService {
     }
 
     public List<Reservation> getReservationsByCopy(final Long id) {
-        Copy copy = copyRepository.findById(id).orElseThrow(NotFoundException::new);
+        Copy copy = copyRepository.findById(id)
+                .orElseThrow(NotFoundException::new);
         return reservationRepository.findByCopy(copy, Sort.by(Sort.Direction.ASC, "createdAt"));
+    }
+
+    public List<Reservation> getReservationsByUser(final Jwt principal) {
+        User user = userRepository.findById(principal.getClaims().get("sub").toString())
+                .orElseThrow(NotFoundException::new);
+        return reservationRepository.findByUser(user, Sort.by(Sort.Direction.ASC, "createdAt"));
     }
 
     public Long create(final Reservation reservation, Jwt principal) {
@@ -48,6 +57,7 @@ public class ReservationService {
         User user = userRepository.findById(principal.getClaims().get("sub").toString())
                 .orElseThrow(NotFoundException::new);
         reservation.setUser(user);
+        copyService.changeAccessible(reservation.getCopy().getId(), false);
         return reservationRepository.save(reservation).getId();
     }
 

@@ -1,6 +1,9 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.service;
 
 import lombok.extern.log4j.Log4j2;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Book;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Tag;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.BookRepository;
@@ -27,8 +30,9 @@ public class BookService {
         this.tagRepository = tagRepository;
     }
 
-    public List<Book> findAll() {
-        return bookRepository.findAll();
+    public Page<Book> findAll(int page) {
+        Pageable paging = PageRequest.of(page, 10, Sort.by("title"));
+        return bookRepository.findAll(paging);
     }
 
     public Book get(final Long id) {

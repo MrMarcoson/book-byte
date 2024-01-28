@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
+import org.springframework.data.domain.Page;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.ErrorResponse;
@@ -25,8 +26,8 @@ public class BookResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<Book>> getAllBooks() {
-        return ResponseEntity.ok(bookService.findAll());
+    public ResponseEntity<Page<Book>> getAllBooks(@RequestParam(defaultValue = "0") Integer page) {
+        return ResponseEntity.ok(bookService.findAll(page));
     }
 
     @GetMapping("/{id}")

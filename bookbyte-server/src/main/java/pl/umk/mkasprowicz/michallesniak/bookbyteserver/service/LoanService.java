@@ -1,7 +1,9 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.service;
 
+import org.springframework.security.oauth2.jwt.Jwt;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Copy;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Loan;
+import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.Reservation;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain.User;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.CopyRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.LoanRepository;
@@ -40,7 +42,22 @@ public class LoanService {
                 .orElseThrow(NotFoundException::new);
     }
 
-    public Long create(final Loan loan) {
+    public List<Loan> getLoansByCopy(final Long id) {
+        Copy copy = copyRepository.findById(id)
+                .orElseThrow(NotFoundException::new);
+        return loanRepository.findByCopy(copy, Sort.by(Sort.Direction.ASC, "createdAt"));
+    }
+
+    public List<Loan> getLoansByUser(final Jwt principal) {
+        User user = userRepository.findById(principal.getClaims().get("sub").toString())
+                .orElseThrow(NotFoundException::new);
+        return loanRepository.findByUser(user, Sort.by(Sort.Direction.ASC, "createdAt"));
+    }
+
+    public Long create(final Loan loan, final Jwt principal) {
+        User user = userRepository.findById(principal.getClaims().get("sub").toString())
+                .orElseThrow(NotFoundException::new);
+        loan.setUser(user);
         copyService.changeAccessible(loan.getCopy().getId(), false);
         return loanRepository.save(loan).getId();
     }
