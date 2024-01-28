@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -34,6 +35,7 @@ public class ReservationResource {
     }
 
     @GetMapping("/user")
+    @PreAuthorize("hasRole('user')")
     public ResponseEntity<List<Reservation>> getUserReservations(@AuthenticationPrincipal Jwt principal) {
         return ResponseEntity.ok(reservationService.getReservationsByUser(principal));
     }

@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.validation.BindingResult;
@@ -38,6 +39,7 @@ public class LoanResource {
     }
 
     @GetMapping("/user")
+    @PreAuthorize("hasRole('user')")
     public ResponseEntity<List<Loan>> getUserLoans(@AuthenticationPrincipal Jwt principal) {
         return ResponseEntity.ok(loanService.getLoansByUser(principal));
     }
