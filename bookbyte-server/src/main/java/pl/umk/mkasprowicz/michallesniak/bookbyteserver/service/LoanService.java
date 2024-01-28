@@ -9,6 +9,8 @@ import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.CopyRepository
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.LoanRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.repository.UserRepository;
 import pl.umk.mkasprowicz.michallesniak.bookbyteserver.util.NotFoundException;
+
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -55,6 +57,7 @@ public class LoanService {
     }
 
     public Long create(final Loan loan, final Jwt principal) {
+        loan.setReturnDate(LocalDate.now().plusWeeks(2));
         User user = userRepository.findById(principal.getClaims().get("sub").toString())
                 .orElseThrow(NotFoundException::new);
         loan.setUser(user);

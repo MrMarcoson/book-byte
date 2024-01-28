@@ -3,7 +3,6 @@ package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.List;

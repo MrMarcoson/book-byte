@@ -35,7 +35,7 @@ public class BookRestControllerIntegrationTests {
     private BookService bookService;
 
     @Test
-    public void givenEmployees_whenGetEmployees_thenStatus200() throws Exception {
+    public void givenBook_whenGetBook_thenCorrectResult() throws Exception {
         Book book = new Book();
         book.setId(1L);
         book.setAuthor("Author1");

@@ -6,5 +6,5 @@ const keycloak = new Keycloak({
     clientId: "bookbyte-client",
     checkLoginIframe: false
 });
-   
+
 export default keycloak;

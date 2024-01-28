@@ -3,12 +3,67 @@ import Container from 'react-bootstrap/Container';
 import Button from 'react-bootstrap/Button';
 
 import React, { useState, useEffect } from 'react';
+import { useKeycloak } from "@react-keycloak/web";
 
-const BorrowBook = (id) => {
+async function getAccessibleCopyId(bookId) {
+  let response = await fetch(`http://localhost:8081/api/v1/copies/book/${bookId}/accessible`);
+  let json = await response.json();
 
+  return json[0].id;
+};
+
+const BorrowBook = (keycloak, id) => {
+  fetch("http://localhost:8081/api/v1/users", {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+              'Authorization': "Bearer " + keycloak.token
+            }
+  });
+
+  fetch("http://localhost:8081/api/v1/loans", {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+              'Authorization': "Bearer " + keycloak.token
+            }
+  });
+};
+
+const ReserveBook = async (keycloak, bookId) => {
+  fetch("http://localhost:8081/api/v1/users", {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      'Authorization': "Bearer " + keycloak.token
+    }
+  });
+
+  let copyId = await getAccessibleCopyId(bookId);
+
+  console.log(copyId);
+
+  fetch("http://localhost:8081/api/v1/loans", {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+              'Authorization': "Bearer " + keycloak.token
+            },
+            body: JSON.stringify({
+              copy: {
+                id: copyId
+              }
+            })
+  });
 };
 
 const Home = () => {
+    const { keycloak, initialized } = useKeycloak();
+
     const [books, setBooks] = useState([])
     const [loading, setLoading] = useState(false)
     
@@ -16,7 +71,7 @@ const Home = () => {
       setLoading(true)
       fetch("http://localhost:8081/api/v1/books")
         .then(response => response.json())
-        .then(json => setBooks(json))
+        .then(json => setBooks(json.content))
         .finally(() => {
           setLoading(false)
         })
@@ -33,17 +88,18 @@ const Home = () => {
             </tr>
           </thead>
             {loading ? (
-              <></>
+              <tbody></tbody>
             ) : (
-              <>
+              <tbody>
               {books.map(book => (
                 <tr key={book.id}>
                   <td>{book.title}</td>
                   <td>{book.author}</td>
-                  <td><Button onclick={BorrowBook(book.id)}>Borrow</Button></td>
+                  <td><Button onClick={() => BorrowBook(keycloak, book.id)}>Borrow</Button></td>
+                  <td><Button onClick={() => ReserveBook(keycloak, book.id)}>Reserve</Button></td>
                 </tr>
               ))}
-              </>
+              </tbody>
             )}
         </Table>
       </Container>

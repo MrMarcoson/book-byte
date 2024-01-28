@@ -28,16 +28,16 @@ const BorrowedBooks = () => {
             </tr>
           </thead>
             {loading ? (
-              <></>
+              <tbody></tbody>
             ) : (
-              <>
+              <tbody>
               {books.map(book => (
                 <tr key={book.id}>
                   <td>{book.title}</td>
                   <td>{book.author}</td>
                 </tr>
               ))}
-              </>
+              </tbody>
             )}
         </Table>
       </Container>
