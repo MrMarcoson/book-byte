@@ -20,8 +20,6 @@ const NewCopyForm = () => {
 
     function addCopy(event) {
       event.preventDefault();
-
-      console.log(isAccessible, bookId);
       
       fetch("http://localhost:8081/api/v1/copies", {
         method: 'POST',
