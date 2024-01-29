@@ -1,7 +1,8 @@
 import Container from 'react-bootstrap/Container';
 import Button from 'react-bootstrap/Button';
+import Table from 'react-bootstrap/Table';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useKeycloak } from "@react-keycloak/web";
 
 const DeleteBook = (keycloak, bookId) => {  
@@ -66,7 +67,7 @@ const DeleteBook = (keycloak, bookId) => {
                   <tr key={book.id}>
                     <td>{book.title}</td>
                     <td>{book.author}</td>
-                    <td><Button onClick={() => DeleteBook(keycloak, book.id)}>Delete</Button></td>
+                    <td><Button variant="danger" onClick={() => DeleteBook(keycloak, book.id)}>Delete</Button></td>
                     <td><Button onClick={() => AddCopy(keycloak, book.id)}>Add copy</Button></td>
                   </tr>
                 ))}
