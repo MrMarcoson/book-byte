@@ -1,13 +1,13 @@
 import { Container } from 'react-bootstrap';
 import NewBookForm from '../components/NewBookForm';
-import NewCopyForm from '../components/NewCopyForm';
 import NewTagForm from '../components/NewTagForm';
+import AdminBooks from '../components/AdminBooks';
 
 const AdminPanel = () => {
     return (
       <Container>
+        <AdminBooks></AdminBooks>
         <NewBookForm></NewBookForm>
-        <NewCopyForm></NewCopyForm>
         <NewTagForm></NewTagForm>
       </Container>
     )
