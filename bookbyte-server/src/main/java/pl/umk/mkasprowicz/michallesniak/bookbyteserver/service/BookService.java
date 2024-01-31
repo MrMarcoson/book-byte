@@ -50,6 +50,8 @@ public class BookService {
     public void update(final Long id, final Book book) {
         final Book book1 = bookRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
+        book.setTags(book1.getTags());
+        book.setBookCopies(book1.getBookCopies());
         bookRepository.save(book);
     }
 
