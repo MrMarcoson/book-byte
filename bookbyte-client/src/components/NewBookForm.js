@@ -1,19 +1,32 @@
 import Container from 'react-bootstrap/Container';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
+import Col from 'react-bootstrap/Col';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useKeycloak } from "@react-keycloak/web";
 
 const NewBookForm = () => {
     const [title, setTitle] = useState();
     const [author, setAuthor] = useState();
     const [publishedYear, setPublishedYear] = useState();
+    const [allTags, setAllTags] = useState([]);
+    const [responseStatus, setResponseStatus] = useState();
+    const [selectedTags, setSelectedTags] = useState([]);
 
     const { keycloak } = useKeycloak();
 
     function addBook(event){
       event.preventDefault();
+
+      fetch("http://localhost:8081/api/v1/users", {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+              'Authorization': "Bearer " + keycloak.token
+            }
+      });
       
       fetch("http://localhost:8081/api/v1/books", {
         method: 'POST',
@@ -25,10 +38,19 @@ const NewBookForm = () => {
         body: JSON.stringify({
           author: author,
           title: title,
-          publishedYear: publishedYear
+          publishedYear: publishedYear,
+          tags: selectedTags
         })
-      })
+      }).then((response) => {
+          setResponseStatus(response.status);
+      });
     }
+
+    useEffect(() => {
+      fetch("http://localhost:8081/api/v1/tags")
+        .then(response => response.json())
+        .then(json => setAllTags(json.content))
+    }, [])
 
     const onInputTitle = ({target:{value}}) => setTitle(value);
     const onInputAuthor = ({target:{value}}) => setAuthor(value);
@@ -57,6 +79,8 @@ const NewBookForm = () => {
             Add
           </Button>
         </Form>
+        {responseStatus >= 200 && responseStatus < 300 && "Success"}
+        {(responseStatus < 200 || responseStatus > 300) && "Error"}
       </Container>
       )
 }

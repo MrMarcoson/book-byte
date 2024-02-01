@@ -12,7 +12,7 @@ async function getAccessibleCopyId(bookId) {
   return json[0].id;
 };
 
-const BorrowBook = (keycloak, id) => {
+const BorrowBook = async (keycloak, bookId) => {
   fetch("http://localhost:8081/api/v1/users", {
             method: 'POST',
             headers: {
@@ -22,13 +22,20 @@ const BorrowBook = (keycloak, id) => {
             }
   });
 
+  let copyId = await getAccessibleCopyId(bookId);
+
   fetch("http://localhost:8081/api/v1/loans", {
             method: 'POST',
             headers: {
               Accept: 'application/json',
               'Content-Type': 'application/json',
               'Authorization': "Bearer " + keycloak.token
-            }
+            },
+            body: JSON.stringify({
+              copy: {
+                id: copyId
+              }
+            })
   });
 };
 
@@ -44,7 +51,7 @@ const ReserveBook = async (keycloak, bookId) => {
 
   let copyId = await getAccessibleCopyId(bookId);
 
-  fetch("http://localhost:8081/api/v1/loans", {
+  fetch("http://localhost:8081/api/v1/reservations", {
             method: 'POST',
             headers: {
               Accept: 'application/json',
@@ -83,6 +90,7 @@ const Home = () => {
             <tr>
               <th>Title</th>
               <th>Author</th>
+              <th>Published year</th>
             </tr>
           </thead>
             {loading ? (
@@ -93,6 +101,8 @@ const Home = () => {
                 <tr key={book.id}>
                   <td>{book.title}</td>
                   <td>{book.author}</td>
+                  <td>{book.publishedYear}</td>
+                  <td>{book.tags}</td>
                   <td><Button onClick={() => BorrowBook(keycloak, book.id)}>Borrow</Button></td>
                   <td><Button onClick={() => ReserveBook(keycloak, book.id)}>Reserve</Button></td>
                 </tr>

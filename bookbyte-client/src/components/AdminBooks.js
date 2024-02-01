@@ -32,6 +32,21 @@ const DeleteBook = (keycloak, bookId) => {
         })
       })
   };
+
+  const getNumberOfAccessibleBookCopies = async(keycloak, bookId) => {
+    var response = await fetch(`http://localhost:8081/api/v1/copies/book/${bookId}/accessible)`, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          'Authorization': "Bearer " + keycloak.token
+        }
+      });
+
+    console.log(response);
+
+    return response;
+  }
   
   const AdminBooks = () => {
       const { keycloak } = useKeycloak();
@@ -57,6 +72,8 @@ const DeleteBook = (keycloak, bookId) => {
               <tr>
                 <th>Title</th>
                 <th>Author</th>
+                <th>Published year</th>
+                <th>Tags</th>
               </tr>
             </thead>
               {loading ? (
@@ -67,6 +84,8 @@ const DeleteBook = (keycloak, bookId) => {
                   <tr key={book.id}>
                     <td>{book.title}</td>
                     <td>{book.author}</td>
+                    <td>{book.publishedYear}</td>
+                    <td>{book.tags}</td>
                     <td><Button variant="danger" onClick={() => DeleteBook(keycloak, book.id)}>Delete</Button></td>
                     <td><Button onClick={() => AddCopy(keycloak, book.id)}>Add copy</Button></td>
                   </tr>

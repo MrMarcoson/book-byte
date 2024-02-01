@@ -9,9 +9,19 @@ const NewTagForm = () => {
     const { keycloak } = useKeycloak();
 
     const [tagName, setTagName] = useState();
+    const [responseStatus, setResponseStatus] = useState();
     
     function addTag(event) {
       event.preventDefault();
+
+      fetch("http://localhost:8081/api/v1/users", {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+              'Authorization': "Bearer " + keycloak.token
+            }
+      });
       
       fetch("http://localhost:8081/api/v1/tags", {
         method: 'POST',
@@ -23,7 +33,9 @@ const NewTagForm = () => {
         body: JSON.stringify({
             name: tagName
         })
-      })
+      }).then((response) => {
+        setResponseStatus(response.status);
+      });
     }
 
     const onInputTagName = ({target:{value}}) => setTagName(value);
@@ -41,6 +53,8 @@ const NewTagForm = () => {
             Add
             </Button>
         </Form>
+        {responseStatus >= 200 && responseStatus < 300 && "Success"}
+        {(responseStatus < 200 || responseStatus > 300) && "Error"}
       </Container>
       )
 }

@@ -47,13 +47,13 @@ public class LoanService {
     public List<Loan> getLoansByCopy(final Long id) {
         Copy copy = copyRepository.findById(id)
                 .orElseThrow(NotFoundException::new);
-        return loanRepository.findByCopy(copy, Sort.by(Sort.Direction.ASC, "createdAt"));
+        return loanRepository.findByCopy(copy, Sort.by(Sort.Direction.ASC, "returnDate"));
     }
 
     public List<Loan> getLoansByUser(final Jwt principal) {
         User user = userRepository.findById(principal.getClaims().get("sub").toString())
                 .orElseThrow(NotFoundException::new);
-        return loanRepository.findByUser(user, Sort.by(Sort.Direction.ASC, "createdAt"));
+        return loanRepository.findByUser(user, Sort.by(Sort.Direction.ASC, "returnDate"));
     }
 
     public Long create(final Loan loan, final Jwt principal) {
