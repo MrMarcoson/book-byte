@@ -1,7 +1,7 @@
 import Container from 'react-bootstrap/Container';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
-import Col from 'react-bootstrap/Col';
+import Select from 'react-select'
 
 import React, { useState, useEffect } from 'react';
 import { useKeycloak } from "@react-keycloak/web";
@@ -28,6 +28,9 @@ const NewBookForm = () => {
                 'Authorization': "Bearer " + keycloak.token
               }
         });
+
+        console.log("tags");
+        console.log(selectedTags);
       
         fetch("http://localhost:8081/api/v1/books", {
           method: 'POST',
@@ -40,7 +43,7 @@ const NewBookForm = () => {
             author: author,
             title: title,
             publishedYear: publishedYear,
-            tags: selectedTags
+            tags: selectedTags.map(tag => ({id: tag.value, name: tag.label}))
           })
         })
 
@@ -53,7 +56,9 @@ const NewBookForm = () => {
     useEffect(() => {
       fetch("http://localhost:8081/api/v1/tags")
         .then(response => response.json())
-        .then(json => setAllTags(json.content))
+        .then(json => setAllTags(json))
+
+      console.log(allTags);
     }, [])
 
     const onInputTitle = ({target:{value}}) => setTitle(value);
@@ -76,7 +81,12 @@ const NewBookForm = () => {
 
           <Form.Group className="mb-3" controlId="publishedYear">
             <Form.Label>Published year</Form.Label>
-            <Form.Control type="number"  value={publishedYear ?? 0} onChange={onInputPublishedYear} placeholder="2023" />
+            <Form.Control type="number" value={publishedYear ?? 0} onChange={onInputPublishedYear} placeholder="2023" />
+          </Form.Group>
+
+          <Form.Group className='mb-3' controlId="tags">
+            <Form.Label>Tags</Form.Label>
+            <Select options={allTags.map(tag => ({ value: tag.id, label: tag.name }))} isMulti onChange={setSelectedTags} />
           </Form.Group>
 
           <Button variant="primary" type="submit">

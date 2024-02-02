@@ -5,8 +5,6 @@ import Button from 'react-bootstrap/Button';
 import React, { useState, useEffect } from 'react';
 import { useKeycloak } from "@react-keycloak/web";
 
-const [errorMessage, setErrorMessage] = useState();
-
 async function getAccessibleCopyId(bookId) {
   let response = await fetch(`http://localhost:8081/api/v1/copies/book/${bookId}/accessible`);
   let json = await response.json();
@@ -15,7 +13,6 @@ async function getAccessibleCopyId(bookId) {
 };
 
 const BorrowBook = async (keycloak, bookId) => {
-  try {
     fetch("http://localhost:8081/api/v1/users", {
               method: 'POST',
               headers: {
@@ -40,15 +37,9 @@ const BorrowBook = async (keycloak, bookId) => {
                 }
               })
     })
-
-    setErrorMessage("Success");
-  } catch (error) {
-    setErrorMessage(error);
-  }
 };
 
 const ReserveBook = async (keycloak, bookId) => {
-  try {
     fetch("http://localhost:8081/api/v1/users", {
       method: 'POST',
       headers: {
@@ -73,10 +64,6 @@ const ReserveBook = async (keycloak, bookId) => {
                 }
               })
     })
-    setErrorMessage("Success");
-  } catch (error){
-    setErrorMessage(error);
-  }
 };
 
 const Home = () => {
@@ -98,7 +85,6 @@ const Home = () => {
     return (
       <Container>
         <h1>Lista ksiazek</h1>
-        {errorMessage}
         <Table striped bordered hover>
           <thead>
             <tr>

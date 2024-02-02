@@ -53,7 +53,6 @@ const DeleteBook = (keycloak, bookId) => {
             return Promise.all(bookPromises);
           })
           .then(booksWithCopies => {
-            console.log(booksWithCopies);
             setBooks(booksWithCopies);
           })
           .finally(() => {
