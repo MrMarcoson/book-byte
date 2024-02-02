@@ -9,6 +9,10 @@ async function getAccessibleCopyId(bookId) {
   let response = await fetch(`http://localhost:8081/api/v1/copies/book/${bookId}/accessible`);
   let json = await response.json();
 
+  if (json.length == 0){
+    return;
+  }
+
   return json[0].id;
 };
 
@@ -23,6 +27,10 @@ const BorrowBook = async (keycloak, bookId) => {
     });
 
     let copyId = await getAccessibleCopyId(bookId);
+
+    if (copyId == undefined) {
+      return;
+    }
 
     fetch("http://localhost:8081/api/v1/loans", {
               method: 'POST',
@@ -50,6 +58,10 @@ const ReserveBook = async (keycloak, bookId) => {
     });
 
     let copyId = await getAccessibleCopyId(bookId);
+
+    if (copyId == undefined) {
+      return;
+    }
 
     fetch("http://localhost:8081/api/v1/reservations", {
               method: 'POST',
