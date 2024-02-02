@@ -94,6 +94,15 @@ const Home = () => {
         })
     }, [])
 
+    fetch("http://localhost:8081/api/v1/users", {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': "Bearer " + keycloak.token
+      }
+    });
+
     return (
       <Container>
         <h1>Lista ksiazek</h1>
@@ -103,6 +112,7 @@ const Home = () => {
               <th>Title</th>
               <th>Author</th>
               <th>Published year</th>
+              <th>Tags</th>
             </tr>
           </thead>
             {loading ? (
@@ -114,7 +124,7 @@ const Home = () => {
                   <td>{book.title}</td>
                   <td>{book.author}</td>
                   <td>{book.publishedYear}</td>
-                  <td>{book.tags}</td>
+                  <td>{book.tags.map(x => x.name).join(", ")}</td>
                   <td><Button onClick={() => BorrowBook(keycloak, book.id)}>Borrow</Button></td>
                   <td><Button onClick={() => ReserveBook(keycloak, book.id)}>Reserve</Button></td>
                 </tr>
