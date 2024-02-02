@@ -32,33 +32,30 @@ const DeleteBook = (keycloak, bookId) => {
         })
       })
   };
-
-  const getNumberOfAccessibleBookCopies = async(keycloak, bookId) => {
-    var response = await fetch(`http://localhost:8081/api/v1/copies/book/${bookId}/accessible)`, {
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          'Authorization': "Bearer " + keycloak.token
-        }
-      });
-
-    console.log(response);
-
-    return response;
-  }
   
   const AdminBooks = () => {
       const { keycloak } = useKeycloak();
   
-      const [books, setBooks] = useState([])
-      const [loading, setLoading] = useState(false)
+      const [books, setBooks] = useState([]);
+      const [loading, setLoading] = useState(false);
       
       useEffect(() => {
         setLoading(true)
         fetch("http://localhost:8081/api/v1/books")
           .then(response => response.json())
-          .then(json => setBooks(json.content))
+          .then(json => {
+            const bookPromises = json.content.map(book => (
+              fetch(`http://localhost:8081/api/v1/copies/book/${book.id}/accessible`)
+                .then(response => response.json())
+                .then(copyJson => ({ book, accessibleCopies: copyJson.length }))
+            ));
+
+            return Promise.all(bookPromises);
+          })
+          .then(booksWithCopies => {
+            console.log(booksWithCopies);
+            setBooks(booksWithCopies);
+          })
           .finally(() => {
             setLoading(false)
           })
@@ -74,6 +71,7 @@ const DeleteBook = (keycloak, bookId) => {
                 <th>Author</th>
                 <th>Published year</th>
                 <th>Tags</th>
+                <th>Copies</th>
               </tr>
             </thead>
               {loading ? (
@@ -81,13 +79,14 @@ const DeleteBook = (keycloak, bookId) => {
               ) : (
                 <tbody>
                 {books.map(book => (
-                  <tr key={book.id}>
-                    <td>{book.title}</td>
-                    <td>{book.author}</td>
-                    <td>{book.publishedYear}</td>
-                    <td>{book.tags}</td>
-                    <td><Button variant="danger" onClick={() => DeleteBook(keycloak, book.id)}>Delete</Button></td>
-                    <td><Button onClick={() => AddCopy(keycloak, book.id)}>Add copy</Button></td>
+                  <tr key={book.book.id}>
+                    <td>{book.book.title}</td>
+                    <td>{book.book.author}</td>
+                    <td>{book.book.publishedYear}</td>
+                    <td>{book.book.tags.map(x => x.name).join(", ")}</td>
+                    <td>{book.accessibleCopies}</td>
+                    <td><Button variant="danger" onClick={() => DeleteBook(keycloak, book.book.id)}>Delete</Button></td>
+                    <td><Button onClick={() => AddCopy(keycloak, book.book.id)}>Add copy</Button></td>
                   </tr>
                 ))}
                 </tbody>
