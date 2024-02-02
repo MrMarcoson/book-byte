@@ -5,6 +5,8 @@ import Button from 'react-bootstrap/Button';
 import React, { useState, useEffect } from 'react';
 import { useKeycloak } from "@react-keycloak/web";
 
+const [errorMessage, setErrorMessage] = useState();
+
 async function getAccessibleCopyId(bookId) {
   let response = await fetch(`http://localhost:8081/api/v1/copies/book/${bookId}/accessible`);
   let json = await response.json();
@@ -13,57 +15,68 @@ async function getAccessibleCopyId(bookId) {
 };
 
 const BorrowBook = async (keycloak, bookId) => {
-  fetch("http://localhost:8081/api/v1/users", {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-              'Authorization': "Bearer " + keycloak.token
-            }
-  });
-
-  let copyId = await getAccessibleCopyId(bookId);
-
-  fetch("http://localhost:8081/api/v1/loans", {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-              'Authorization': "Bearer " + keycloak.token
-            },
-            body: JSON.stringify({
-              copy: {
-                id: copyId
+  try {
+    fetch("http://localhost:8081/api/v1/users", {
+              method: 'POST',
+              headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': "Bearer " + keycloak.token
               }
-            })
-  });
+    });
+
+    let copyId = await getAccessibleCopyId(bookId);
+
+    fetch("http://localhost:8081/api/v1/loans", {
+              method: 'POST',
+              headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': "Bearer " + keycloak.token
+              },
+              body: JSON.stringify({
+                copy: {
+                  id: copyId
+                }
+              })
+    })
+
+    setErrorMessage("Success");
+  } catch (error) {
+    setErrorMessage(error);
+  }
 };
 
 const ReserveBook = async (keycloak, bookId) => {
-  fetch("http://localhost:8081/api/v1/users", {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      'Authorization': "Bearer " + keycloak.token
-    }
-  });
+  try {
+    fetch("http://localhost:8081/api/v1/users", {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': "Bearer " + keycloak.token
+      }
+    });
 
-  let copyId = await getAccessibleCopyId(bookId);
+    let copyId = await getAccessibleCopyId(bookId);
 
-  fetch("http://localhost:8081/api/v1/reservations", {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-              'Authorization': "Bearer " + keycloak.token
-            },
-            body: JSON.stringify({
-              copy: {
-                id: copyId
-              }
-            })
-  });
+    fetch("http://localhost:8081/api/v1/reservations", {
+              method: 'POST',
+              headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': "Bearer " + keycloak.token
+              },
+              body: JSON.stringify({
+                copy: {
+                  id: copyId
+                }
+              })
+    })
+    setErrorMessage("Success");
+  } catch (error){
+    setErrorMessage(error);
+  }
 };
 
 const Home = () => {
@@ -85,6 +98,7 @@ const Home = () => {
     return (
       <Container>
         <h1>Lista ksiazek</h1>
+        {errorMessage}
         <Table striped bordered hover>
           <thead>
             <tr>

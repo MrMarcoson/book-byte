@@ -11,7 +11,7 @@ const NewBookForm = () => {
     const [author, setAuthor] = useState();
     const [publishedYear, setPublishedYear] = useState();
     const [allTags, setAllTags] = useState([]);
-    const [responseStatus, setResponseStatus] = useState();
+    const [errorMessage, setErrorMessage] = useState();
     const [selectedTags, setSelectedTags] = useState([]);
 
     const { keycloak } = useKeycloak();
@@ -19,31 +19,35 @@ const NewBookForm = () => {
     function addBook(event){
       event.preventDefault();
 
-      fetch("http://localhost:8081/api/v1/users", {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-              'Authorization': "Bearer " + keycloak.token
-            }
-      });
+      try {
+        fetch("http://localhost:8081/api/v1/users", {
+              method: 'POST',
+              headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': "Bearer " + keycloak.token
+              }
+        });
       
-      fetch("http://localhost:8081/api/v1/books", {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          'Authorization': "Bearer " + keycloak.token
-        },
-        body: JSON.stringify({
-          author: author,
-          title: title,
-          publishedYear: publishedYear,
-          tags: selectedTags
+        fetch("http://localhost:8081/api/v1/books", {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            'Authorization': "Bearer " + keycloak.token
+          },
+          body: JSON.stringify({
+            author: author,
+            title: title,
+            publishedYear: publishedYear,
+            tags: selectedTags
+          })
         })
-      }).then((response) => {
-          setResponseStatus(response.status);
-      });
+
+        setErrorMessage("Success");
+      } catch (error) {
+        setErrorMessage(error);
+      }
     }
 
     useEffect(() => {
@@ -79,8 +83,7 @@ const NewBookForm = () => {
             Add
           </Button>
         </Form>
-        {responseStatus >= 200 && responseStatus < 300 && "Success"}
-        {(responseStatus < 200 || responseStatus > 300) && "Error"}
+        {errorMessage}
       </Container>
       )
 }

@@ -9,33 +9,36 @@ const NewTagForm = () => {
     const { keycloak } = useKeycloak();
 
     const [tagName, setTagName] = useState();
-    const [responseStatus, setResponseStatus] = useState();
+    const [errorMessage, setErrorMessage] = useState();
     
     function addTag(event) {
       event.preventDefault();
 
-      fetch("http://localhost:8081/api/v1/users", {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-              'Authorization': "Bearer " + keycloak.token
-            }
-      });
-      
-      fetch("http://localhost:8081/api/v1/tags", {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          'Authorization': "Bearer " + keycloak.token
-        },
-        body: JSON.stringify({
-            name: tagName
+      try {
+        fetch("http://localhost:8081/api/v1/users", {
+              method: 'POST',
+              headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': "Bearer " + keycloak.token
+              }
+        });
+        
+        fetch("http://localhost:8081/api/v1/tags", {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            'Authorization': "Bearer " + keycloak.token
+          },
+          body: JSON.stringify({
+              name: tagName
+          })
         })
-      }).then((response) => {
-        setResponseStatus(response.status);
-      });
+        setErrorMessage("Success");
+      } catch (error) {
+        setErrorMessage(error);
+      }
     }
 
     const onInputTagName = ({target:{value}}) => setTagName(value);
@@ -53,8 +56,7 @@ const NewTagForm = () => {
             Add
             </Button>
         </Form>
-        {responseStatus >= 200 && responseStatus < 300 && "Success"}
-        {(responseStatus < 200 || responseStatus > 300) && "Error"}
+        {errorMessage}
       </Container>
       )
 }
