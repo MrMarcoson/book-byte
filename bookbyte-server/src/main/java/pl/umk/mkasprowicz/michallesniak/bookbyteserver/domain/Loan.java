@@ -1,5 +1,6 @@
 package pl.umk.mkasprowicz.michallesniak.bookbyteserver.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -23,6 +24,7 @@ public class Loan {
     private Long id;
 
     @Column
+    @JsonFormat(pattern="yyyy-MM-dd")
     private LocalDate returnDate;
 
     @ManyToOne(fetch = FetchType.EAGER)
